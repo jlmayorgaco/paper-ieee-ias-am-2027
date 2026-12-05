@@ -256,11 +256,11 @@ No PLL gain reaches the first instants of a transient, and in this system the wo
 The same holds for the replacement level at which a real root reaches the origin. Raising the converter share uniformly, it is \SsRho{}~\% for the reference gains, for seven random sets of gains spread over a factor $e^{2}$, and for delays of 10 and 40~ms alike. This limit is a planning quantity: it does not need to be revisited when controllers are retuned.
 
 \subsection{Redistribution of damping}
-Proposition~\ref{t:red} was checked on every plant, at frequencies from 0.1 to 20~Hz, for changes of the delay, of each gain and of all three together: \RdCases{} cases, all with exactly one positive and one negative eigenvalue (Fig.~\ref{fig:red}a). The negative one is not a small correction. In the median case it is \RdRatioMed{} of the positive one, and in \RdNetNegPct{}~\% of the cases the damping lost exceeds the damping gained (Fig.~\ref{fig:red}b). No random retuning of several PLLs helped every motion.
+Proposition~\ref{t:red} was checked on every plant, at frequencies from 0.1 to 20~Hz, for changes of the delay, of each gain and of all three together: \RdCases{} cases, all with exactly one positive and one negative eigenvalue (Fig.~\ref{fig:red}a). The negative one is not a small correction. In the median case the smaller of the two is \RdRatioMed{} of the larger, and in \RdNetNegPct{}~\% of the cases the damping lost exceeds the damping gained (Fig.~\ref{fig:red}b). No random retuning of several PLLs helped every motion.
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.88\columnwidth]{figs/fig_redistribution.pdf}
-\caption{Damping redistribution by one PLL. (a) The two nonzero eigenvalues of the damping increment when the proportional gain of one plant is halved, one pair of curves per plant: one always gains, one always loses. (b) Ratio of the smaller to the larger eigenvalue over all plants and frequencies: in the median case the loss is about half the gain.}\label{fig:red}
+\caption{Damping redistribution by one PLL. (a) The two nonzero eigenvalues of the damping increment when the proportional gain of one plant is halved, one pair of curves per plant: one always gains, one always loses. (b) Ratio of the smaller to the larger eigenvalue over all plants and frequencies: about one half in the median case.}\label{fig:red}
 \end{figure}
 
 
