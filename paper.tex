@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,booktabs,cite,graphicx}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{url}\def\UrlBreaks{\do\/\do-\do_}
 \input{numbers.tex}
 \newtheorem{theorem}{Theorem}
@@ -31,9 +32,11 @@ Grid-following inverters, phase-locked loop, generator replacement, time delay, 
 \end{IEEEkeywords}
 
 \section{Introduction}
-When a synchronous generator is replaced by a grid-following converter, the plant is tuned and its compliance is studied at its own point of connection. The converter, however, follows through its phase-locked loop (PLL) a terminal voltage produced jointly by the lines, the loads, the machines that remain and every other converter. A replacement that keeps the scheduled injection therefore still changes a coupled feedback system, and damping, stability and the response to a disturbance become properties of the interconnection~\cite{hatziargyriou2021definition,kundur1994}.
+When a synchronous generator is replaced by a grid-following converter, the plant is tuned and its compliance is studied at its own point of connection. The converter, however, follows through its phase-locked loop (PLL) a terminal voltage produced jointly by the lines, the loads, the machines that remain and every other converter. A replacement that keeps the scheduled injection therefore still changes a coupled feedback system, and damping, stability and the response to a disturbance become properties of the interconnection~\cite{hatziargyriou2021definition,kundur1994,gu2023power}.
 
-Several lines of work describe this coupling. Generalized short-circuit ratios reduce a multi-infeed system of similar converters to equivalent single-converter systems, so that PLL stability is read from the network between the converters~\cite{dong2019ssa,huang2022grid,zhou2023hetero}. Part of the weak-grid limit is carried by non-minimum-phase zeros that are fixed by network data and operating point and do not depend on the converter controls~\cite{ma2026nmp,yaermaimaiti2026localization}. Decentralized gain and phase conditions give tests that each device can pass on its own, at the price of conservatism~\cite{huang2024gain}. Decentralized control theory expresses the interaction between loops by a factorization of the return difference, on which interaction measures and diagonal-dominance tests are built~\cite{grosdidier1986,skogestad2005}. On the tuning side, a parameter change that improves one oscillatory mode can degrade another~\cite{hoang2026conflict}, and for forced oscillations in an active-power model a single actuator cannot improve the response at every location for every forcing frequency, a limit that several actuators remove~\cite{wang2026feasibility}; local measurements likewise bound what a damping controller can achieve~\cite{bjork2022sensor}. For swing-type networks, the effect of where inertia and damping are placed has been quantified~\cite{paganini2017global,pagnier2019optimal}.
+System studies of generator replacement locate these limits by eigenvalue analysis of the complete network. On the IEEE 39-bus system, replacing the generators one after another by converters with a PLL and a common controller loses stability from the sixth machine on~\cite{stanojev2023improving}; in full-order models the admissible converter share depends on the PLL gains and on the mix and location of the converters~\cite{markovic2021understanding}, and no single retuning of the remaining stabilizers is known to hold at every penetration~\cite{crivellaro2020beyond}. When one machine of a larger network is replaced, the stable region of the PLL and current-loop gains computed against a Th\'evenin equivalent lies inside the one computed with the full network, as long as the equivalent is accurate~\cite{conte2025detailed}: for a single plant, the plant-level study errs on the safe side. These studies say where the limit of the complete system is; they do not separate the part of it that a plant-level study can see from the part that it cannot.
+
+Several lines of work describe this coupling. Generalized short-circuit ratios reduce a multi-infeed system of similar converters to equivalent single-converter systems, so that PLL stability is read from the weakest mode of the network between the converters~\cite{xin2017gscr,dong2019ssa,huang2022grid,zhou2023hetero}; placing grid-forming converters raises that mode~\cite{yang2021placing}, and the same reading has been extended to systems without machines~\cite{ma2024assessing}. Part of the weak-grid limit is carried by non-minimum-phase zeros that are fixed by network data and operating point and do not depend on the converter controls~\cite{ma2026nmp,yaermaimaiti2026localization}. Decentralized gain and phase conditions give tests that each device can pass on its own, at the price of conservatism~\cite{huang2024gain}. Decentralized control theory expresses the interaction between loops by a factorization of the return difference, on which interaction measures and diagonal-dominance tests are built~\cite{grosdidier1986,skogestad2005}. On the tuning side, a parameter change that improves one oscillatory mode can degrade another~\cite{hoang2026conflict}, and for forced oscillations in an active-power model a single actuator cannot improve the response at every location for every forcing frequency, a limit that several actuators remove~\cite{wang2026feasibility}; local measurements likewise bound what a damping controller can achieve~\cite{bjork2022sensor}. For swing-type networks, the effect of where inertia and damping are placed has been quantified~\cite{paganini2017global,pagnier2019optimal}.
 
 These results leave open a plain engineering question for a detailed model with measurement delays: \emph{when synchronous generators are replaced by grid-following inverters at unchanged operating points, which properties of the closed-loop response are fixed by the network as a whole and therefore cannot be assigned by tuning each inverter on its own?}
 
@@ -48,7 +51,35 @@ The local and collective factors extend a closure identity shown in an earlier p
 
 \section{Model and Notation}
 \subsection{Plants, delays and tuning}
-Plant $i$ delivers a fraction $\rho_i$ of its scheduled power through a grid-following converter and the rest through its synchronous machine, whose inertia is scaled by $1-\rho_i$; the power flow does not change with $\rho$. With the bus voltages eliminated, the system is
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,x=1cm,y=1cm,
+  blk/.style={draw,thick,rounded corners=1pt,minimum height=7mm,inner sep=1.5pt,align=center},
+  sig/.style={->,semithick,color=black!75}]
+\definecolor{tealc}{HTML}{2C7A70}\definecolor{bluec}{HTML}{3A6EA5}\definecolor{goldc}{HTML}{B68A12}
+\draw[line width=1.8pt] (6.6,-1.3)--(6.6,1.9); \node[above] at (6.6,1.9) {bus $i$};
+\draw[thick] (6.6,0.95)--(7.15,0.95); \node[right] at (7.15,0.95) {grid};
+\node[blk,text width=31mm] (sm) at (1.85,1.45) {synchronous machine\\ inertia $(1-\rho_i)M_i$, AVR, governor};
+\draw[thick,->] (sm.east)--node[above,pos=0.55]{$(1-\rho_i)P_i$}(6.6,1.45);
+\node[blk,fill=tealc!12,text width=31mm] (cc) at (1.85,0.35) {grid-following converter\\ current control, dc link};
+\draw[thick,->] (cc.east)--node[above,pos=0.55]{$\rho_iP_i$}(6.6,0.35);
+\node[blk,fill=bluec!12,minimum width=9mm] (dl) at (5.75,-0.8) {$e^{-s\tau_i}$};
+\node[blk,fill=bluec!12,text width=11mm] (pd) at (4.4,-0.8) {phase\\ detector};
+\node[blk,fill=bluec!12,text width=14mm] (pi) at (2.7,-0.8) {PI $K_{P,i},K_{I,i}$\\ filter $t_f$};
+\node[blk,fill=bluec!12,minimum width=7mm] (in) at (1.15,-0.8) {$1/s$};
+\draw[sig] (6.6,-0.8)--node[above]{$v_i$}(dl.east);
+\draw[sig] (dl.west)--(pd.east);
+\draw[sig] (pd.west)--node[above]{$e_i$}(pi.east);
+\draw[sig] (pi.west)--node[above]{$\omega_i$}(in.east);
+\draw[sig] (in.west)--(0.2,-0.8)--(0.2,0.15)--(cc.west|-0,0.15); \node[left] at (0.2,-0.3) {$\theta_i$};
+\draw[sig] (in.south)--(1.15,-1.4)-|(pd.south);
+\node[goldc!70!black,anchor=west] at (1.9,-1.62) {PLL of plant $i$; its tuning is $(K_{P,i},K_{I,i},\tau_i)$};
+\end{tikzpicture}\\[1mm]
+{\footnotesize (a)}\\[1mm]
+\includegraphics[width=0.94\columnwidth]{figs/fig_system.pdf}\\
+{\footnotesize (b)}
+\caption{(a) Plant $i$: a share $\rho_i$ of the scheduled power is delivered through a grid-following converter, whose PLL reads the bus voltage after a delay $\tau_i$. (b) IEEE 39-bus system with the ten plants, coloured by the critical PLL delay of their single-plant study; gold rings: the two plants that carry the collective loop at the critical root of the ten-plant system (Table~\ref{tab:single}); dashed: transformers.}\label{fig:system}
+\end{figure}
+Plant $i$ delivers a fraction $\rho_i$ of its scheduled power through a grid-following converter and the rest through its synchronous machine (Fig.~\ref{fig:system}a), whose inertia is scaled by $1-\rho_i$; the power flow does not change with $\rho$. With the bus voltages eliminated, the system is
 \begin{equation}\label{eq:sys}
 \dot x=f(x)+\sum_{i} b_i\,e_i(t-\tau_i),\qquad e_i=\varepsilon_i(x),
 \end{equation}
@@ -82,43 +113,22 @@ Q=(I+R_d)^{-1}(R-R_d)
 has zero diagonal blocks: it is a weighted directed graph whose nodes are the plants of $S$.
 
 \subsection{Test system}
-The IEEE 39-bus system is used with its ten generators turned into plants of the kind described above, all at $\rho=0.875$, that is \SsBaseMW{} of \SsTot{}~MW through converters. The model has 204 states. All PLLs have the same gains, the same filter and a 40~ms measurement delay unless stated otherwise; converter current limits are not modelled. The linear model is read from the matrices exported by the nonlinear simulation code and agrees with its Jacobian to machine precision at two replacement patterns. Roots of~\eqref{eq:delta} are computed by a Chebyshev discretization of the ten delayed signals~\cite{breda2005pseudospectral,milano2016delays} and refined by Newton iteration on $\Delta(s)$; ten reference roots are reproduced with errors below $10^{-9}$.
+The IEEE 39-bus system is used with its ten generators turned into plants of the kind described above (Fig.~\ref{fig:system}b), all at $\rho=0.875$, that is \SsBaseMW{} of \SsTot{}~MW through converters. The model has 204 states. All PLLs have the same gains, the same filter and a 40~ms measurement delay unless stated otherwise; converter current limits are not modelled. The linear model is read from the matrices exported by the nonlinear simulation code and agrees with its Jacobian to machine precision at two replacement patterns. Roots of~\eqref{eq:delta} are computed by a Chebyshev discretization of the ten delayed signals~\cite{breda2005pseudospectral,milano2016delays} and refined by Newton iteration on $\Delta(s)$; ten reference roots are reproduced with errors below $10^{-9}$.
 
 \section{Two Elementary Examples}
-\begin{figure}[t]\centering
-\begin{tikzpicture}[>=stealth,font=\footnotesize,x=1cm,y=1cm]
-\node at (-0.55,1.75) {(a)};
-\draw[->,thick] (0,0)--(2.2,0) node[right] {$\nu_1$};
-\draw[->,thick] (0,0)--(0,1.7) node[above] {$\nu_2$};
-\draw[->,very thick,teal!70!black] (0,0)--(1.6,0) node[below,pos=0.8] {$u$};
-\draw[->,very thick,blue!55!black] (0,0)--(1.13,1.13) node[right] {$v$};
-\draw (0.6,0) arc (0:45:0.6); \node at (0.82,0.32) {$\varphi$};
-\begin{scope}[xshift=4.3cm]
-\node at (-0.75,1.75) {(b)};
-\node[draw,thick,minimum width=7mm,minimum height=5mm] (c1) at (0,1.35) {1};
-\node[draw,thick,minimum width=7mm,minimum height=5mm] (c2) at (0,0.25) {2};
-\draw[thick] (c1.east)--(1.1,1.35)--(1.1,0.25)--(c2.east);
-\draw[thick] (1.1,0.8)--(1.5,0.8);
-\draw[thick] (1.5,0.65) rectangle (2.4,0.95); \node at (1.95,1.2) {shared};
-\draw[thick] (2.4,0.8)--(2.9,0.8); \draw[very thick] (2.9,0.35)--(2.9,1.25);
-\node at (3.3,0.8) {grid};
-\end{scope}
-\end{tikzpicture}
-\caption{Two elementary examples. (a) A converter that measures the machine motion along $v$ and returns torque along $u$ adds damping to one motion of two machines and removes it from another unless the two directions coincide. (b) Two identical delayed loops coupled through a shared reactance are each stable alone and unstable together when the coupling $c$ exceeds $\pi/(2k\tau)-1$.}\label{fig:toy}
-\end{figure}
 \subsection{Sensing here, acting there}
-Take two machines with speeds $\nu=(\nu_1,\nu_2)$ and a converter that measures the combination $v\T\nu$ and returns a damping torque $g\,u\,v\T\nu$, with $g>0$ and unit vectors $u$, $v$ at an angle $\varphi$ (Fig.~\ref{fig:toy}a). The damping it adds is $\tfrac g2(uv\T+vu\T)$, with eigenvalues
+Take two machines with speeds $\nu=(\nu_1,\nu_2)$ and a converter that measures the combination $v\T\nu$ and returns a damping torque $g\,u\,v\T\nu$, with $g>0$ and unit vectors $u$, $v$ at an angle $\varphi$. The damping it adds is $\tfrac g2(uv\T+vu\T)$, with eigenvalues
 \begin{equation}\label{eq:toyA}
 \lambda_\pm=\tfrac g2\,(\cos\varphi\pm1).
 \end{equation}
 If the converter measured exactly the motion on which it acts, $\varphi=0$, it would add $g$ to that motion and nothing elsewhere. A grid-following converter does not: it measures a bus voltage, to which every machine contributes, and injects current at one bus. For $\varphi=90^{\circ}$ the gain $+g/2$ on the common motion is paid with $-g/2$ on the relative motion. Theorem~\ref{t:red} states that this picture is exact in the full model.
 
 \subsection{Two loops behind a shared reactance}
-Let two identical converters close the loop $\ell(s)=k\,e^{-s\tau}/s$ on their own bus and see a fraction $c$ of each other's action through a shared reactance (Fig.~\ref{fig:toy}b), so that $R(s)=\ell(s)\left[\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right]$. One converter alone is stable for $k\tau<\pi/2$. Together, for $0\le c<1$,
+Let two identical converters close the loop $\ell(s)=k\,e^{-s\tau}/s$ on their own bus and see a fraction $c$ of each other's action through a shared reactance, so that $R(s)=\ell(s)\left[\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right]$. One converter alone is stable for $k\tau<\pi/2$. Together, for $0\le c<1$,
 \begin{equation}\label{eq:toyB}
 \det(I+R)=(1+\ell)^2\Big[1-\Big(\frac{c\,\ell}{1+\ell}\Big)^{2}\Big],
 \end{equation}
-and the pair is stable only for $k(1+c)\tau<\pi/2$. Between the two limits each local factor $1+\ell$ has no root in the right half-plane and the bracket does: the pair fails through a term that neither plant-level study contains. For $n$ identical loops with a real symmetric coupling matrix $C$, $R=\ell\,(I+C)$, the same computation gives the limit $k(1+\mu_{\max})\tau<\pi/2$, where $\mu_{\max}$ is the largest eigenvalue of $C$ and all its eigenvalues are assumed above $-1$. The motion that fails is the corresponding eigenvector, with all plants in phase when all couplings are positive and the plants are connected, and adding a plant never raises the limit. Proposition~\ref{p:fac} gives the same factorization for plants of any kind.
+and the pair is stable only for $k(1+c)\tau<\pi/2$. Between the two limits each local factor $1+\ell$ has no root in the right half-plane and the bracket does: the pair fails through a term that neither plant-level study contains. For $n$ identical loops with a real symmetric coupling matrix $C$, $R=\ell\,(I+C)$, the same computation gives the limit $k(1+\mu_{\max})\tau<\pi/2$, where $\mu_{\max}$ is the largest eigenvalue of $C$ and all its eigenvalues are assumed above $-1$. The motion that fails is the corresponding eigenvector, with all plants in phase when all couplings are positive and the plants are connected, and adding a plant never raises the limit. This is the delayed counterpart of the mode decomposition behind the generalized short-circuit ratio, in which identical converters are limited by the weakest mode of the network matrix~\cite{dong2019ssa,yang2021placing}. Proposition~\ref{p:fac} gives the same factorization for plants of any kind.
 
 \section{Analytical Results}
 \subsection{The two ends of a transient}
@@ -262,11 +272,13 @@ bus & alone (ms) & alone (Hz) & magnitude & collective loop (\%)\\\midrule
 \end{tabular}
 \end{table}
 
-\emph{Single plants.} The ten plant-level studies give critical delays between \StOneMin{}~ms (bus~30) and \StOneMax{}~ms (bus~38), with a median of \StOneMed{}~ms (Table~\ref{tab:single}). The ten plants together lose stability at \StFull{}~ms, at \StHz{}~Hz. Every plant-level study overstates the admissible delay, by \StOverMin{}~\% at the best and \StOverMax{}~\% at the worst. How the neighbours are held changes this little: if their PLL loops are opened and their current controls left active, instead of their currents being fixed, the single-plant limits rise by \CvShiftLo{} to \CvShiftHi{}~ms (\CvOneMin{} to \CvOneMax{}~ms), the limit of buses 35 and 36 moves by \CvPairShift{}~ms and that of the ten plants is the same.
+\emph{Single plants.} The ten plant-level studies give critical delays between \StOneMin{}~ms (bus~30) and \StOneMax{}~ms (bus~38), with a median of \StOneMed{}~ms (Table~\ref{tab:single}, Fig.~\ref{fig:system}b). The ten plants together lose stability at \StFull{}~ms, at \StHz{}~Hz. Every plant-level study overstates the admissible delay, by \StOverMin{}~\% at the best and \StOverMax{}~\% at the worst. How the neighbours are held changes this little: if their PLL loops are opened and their current controls left active, instead of their currents being fixed, the single-plant limits rise by \CvShiftLo{} to \CvShiftHi{}~ms (\CvOneMin{} to \CvOneMax{}~ms), the limit of buses 35 and 36 moves by \CvPairShift{}~ms and that of the ten plants is the same.
 
 \emph{Pairs.} Buses 35 and 36 tolerate \StPairA{} and \StPairB{}~ms alone and \StPair{}~ms together, a loss of \StPairLoss{}~ms (\StPairLossPct{}~\%). In the example of~\eqref{eq:toyB} this is a coupling $c=\StToyC$. At a study delay of \StStudy{}~ms, \StAlonePass{} plants pass alone, and \StPairsFail{} of the \StPairsBoth{} pairs formed with them fail.
 
 \emph{Larger sets.} Of the \StProper{} proper subsets limited by the PLL mode, \StOpt{} overstate the limit by more than 0.05~ms and \StBelow{} understate it by that amount (Fig.~\ref{fig:sets}a). The median critical delay is \StMedTwo{}~ms with two plants, \StMedThree{}~ms with three and \StMedFive{}~ms with five.
+
+\emph{Sets that fail while all their parts pass.} A set that loses stability at a delay that every one of its proper subsets tolerates is a minimal collective blocker in the sense of~\cite{poster}: no study of a smaller set, plant-level or not, can detect it. Among the sets limited by the PLL mode, \BkPair{} of the \BkPairN{} pairs, \BkTri{} of the \BkTriN{} triples and \BkFour{} of the \BkFourN{} sets of four plants are such blockers over a window of delays wider than 0.05~ms. The window is \BkPairGap{}~ms for buses 35 and 36, at most \BkTriGap{}~ms for a triple (buses \BkTriSet) and \BkFourGap{}~ms for four plants, and no larger set has one. In this system the collective failures that a planner can bracket between two delays are therefore those of pairs; what larger sets add is a gradual erosion of the limit, which is why the series~\eqref{eq:walks} cannot be cut at pairs (Fig.~\ref{fig:loops}).
 
 \emph{Where the limit sits.} At the critical root of the ten-plant system the local factors have magnitudes between \FcLocMin{} and \FcLocMax{}, and the collective factor vanishes, as it must ($\FcColl$): $Q$ has an eigenvalue at $-1$ (Fig.~\ref{fig:sets}d). The smallest local factor is that of bus~30, whose own root the other plants move by \StOverMin{}~\% in delay. The corresponding eigenvector is carried by bus~\FcBusA{} (\FcShareA{}~\%) and bus~\FcBusB{} (\FcShareB{}~\%) in the port scaling used; the factors and the spectrum of $Q$ do not depend on that scaling.
 
