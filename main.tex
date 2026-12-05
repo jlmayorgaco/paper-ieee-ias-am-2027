@@ -1,14 +1,109 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{paper-ieee-ias-am-2027}
-\author{Jorge Luis Mayorga Taborda}
-\date{November 2026}
-
+\documentclass[letterpaper,12pt,onecolumn,conference]{IEEEtran}
+% IASAM 2027 digest layout (anonymous, single column, 12 pt body at 1.5 spacing, references 11 pt at 1.2 spacing).
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,geometry,float}
+\usepackage[english]{babel}
+\usepackage{caption,indentfirst,xcolor}
+\geometry{letterpaper,margin=1in}
+\linespread{1.45}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{3pt}\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\DeclareCaptionFont{tenpt}{\fontsize{10pt}{12pt}\selectfont}
+\captionsetup{font=tenpt,labelsep=colon,justification=centering}\captionsetup[figure]{name=Figure}\captionsetup[table]{name=Table,position=top,skip=3pt}
+\emergencystretch=2em
+\clubpenalty=3000 \widowpenalty=3000 \raggedbottom
+\abovedisplayskip=4pt plus 2pt minus 2pt\belowdisplayskip=4pt plus 2pt minus 2pt
+\abovedisplayshortskip=2pt\belowdisplayshortskip=3pt
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Creator () /Producer ()}
+\pdfsuppressptexinfo=-1
+\makeatletter
+\def\@maketitle{\begin{center}{\fontsize{24pt}{28pt}\selectfont\bfseries\@title\par}\end{center}}
+\makeatother
+\newcommand{\persec}{\ensuremath{\,\mathrm{s}^{-1}}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Kp}{K_{P}}
+\newcommand{\Ki}{K_{I}}
+\input{numbers.tex}
+\title{Network-Level Limits of Local Inverter Tuning in the Replacement of Synchronous Generators by Grid-Following Converters}
+\author{}
+\date{}
 \begin{document}
-
 \maketitle
+\vspace{-20pt}
+\noindent{\linespread{1}\fontsize{12pt}{14.4pt}\selectfont
+\textit{\textbf{Abstract}} --- Grid-following inverters are tuned one plant at a time, yet each synchronizes to a voltage that the whole network produces. This paper identifies, in a model with measurement delays, what the tuning of one inverter cannot set. The response before the delay has elapsed, the state reached after a disturbance and the replacement level at which a real root crosses the origin are the same for all phase-locked-loop gains. Any change of one phase-locked loop alters the damping seen by the remaining machines by a term with one positive and one negative eigenvalue, so damping moves between collective motions. The stability determinant of a group of plants factors into one term per plant and one collective term. On the IEEE 39-bus system, \HdCertBad{} of \HdCert{} random delay assignments that pass every single-plant study are unstable; on a two-area system such studies overstate the limit by up to \KuOverMax{} percent.\par}
+\vspace{4pt}
+\noindent\textit{\textbf{Keywords}} --- Grid-following inverters, phase-locked loop, generator replacement, time delay, damping, small-signal stability.
 
-\section{Introduction}
+\section{Introduction and Objectives}
+When a synchronous generator is replaced by a grid-following converter, the plant is tuned and its compliance is studied at its own point of connection. Its phase-locked loop (PLL), however, follows a voltage produced jointly by the lines, the loads, the machines that remain and every other converter, so damping and stability become properties of the interconnection~\cite{hatziargyriou2021definition}.
 
+Several lines of work describe this coupling. Generalized short-circuit ratios reduce a system of similar converters to equivalent single-converter systems~\cite{dong2019ssa}. Part of the weak-grid limit is carried by zeros that network data fix and controls do not move~\cite{ma2026nmp,yaermaimaiti2026localization}. Decentralized gain and phase conditions let each device be tested alone, at the price of conservatism~\cite{huang2024gain}, and decentralized control theory measures loop interaction through a factorization of the return difference~\cite{grosdidier1986,skogestad2005}. In an active-power model a single actuator cannot improve the forced response at every location~\cite{wang2026feasibility}. These results leave one question open for a detailed model with measurement delays: when generators are replaced at unchanged operating points, which properties of the closed-loop response are fixed by the network as a whole and cannot be assigned by tuning each inverter on its own?
+
+The objectives are (i) to prove what no PLL gain changes at the two ends of a transient, (ii) to describe exactly how a change of one PLL alters the damping of the remaining machines, (iii) to split the stability determinant of a group of plants into what each plant-level study sees and what none sees, and (iv) to measure the three effects on the IEEE 39-bus system.
+
+\section{Methods}
+\textit{Model.} Plant $i$ delivers a share $\rho_i$ of its scheduled power through a grid-following converter and the rest through its synchronous machine; the power flow does not change. Each PLL acts on its phase-detector signal $e_i=c_i\T x$, a combination of the states $x$, after a measurement delay $\tau_i$ and with proportional and integral gains $K_{P,i}$ and $K_{I,i}$. Machines with governor and voltage regulator, the lossy network, the loads and the converter current and dc-link dynamics form the matrix $A$. The characteristic matrix keeps the exponentials exact,
+\begin{equation}
+\Delta(s)=sI-A-\sum_i q_i(s)\,c_i\T,\qquad q_i(s)=e^{-s\tau_i}\big(K_{P,i}\,b_{P,i}+K_{I,i}\,b_{I,i}\big),
+\label{eq:delta}
+\end{equation}
+where $b_{P,i}$ and $b_{I,i}$ are the input vectors of the two PLL paths. The vector $q_i$ contains everything that tuning can change at plant $i$. Roots are counted without the one at the origin that belongs to a common rotation of all angles.
+
+\textit{Damping seen by the machines.} Eliminating from $\Delta$ every state except the machine speeds $\nu$ leaves $Z(s)\nu$, the torque that the rest of the system returns to the machines. Its Hermitian part $D(\omega)$ at $s=j\omega$ is the damping operator: an eigenvector is a collective motion of the machines and its eigenvalue the damping that motion receives.
+
+\textit{Study sets.} A plant-level study models one converter in detail and holds the others as fixed current injections. Let $T_0(s)$ be the characteristic matrix with every converter fixed and $T_S(s)$ the one with the converters of a set $S$ dynamic. Then $T_S=T_0+\sum_{i\in S}U_iW_i\T$, with $U_i$ the injections of converter $i$ and $W_i$ the signals it reads, and block $R_{ij}$ of the return matrix $R=W\T T_0^{-1}U$ is what plant $j$ does, through the grid, to the signals that plant $i$ reads. With $R_d$ the diagonal blocks of $R$, $Q=(I+R_d)^{-1}(R-R_d)$ is a weighted directed graph over the plants.
+
+\textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters), equal PLL gains and a 40 ms delay; the model has 204 states, and current limits are not represented. The linear model is read from the matrices of a nonlinear simulation code and matches its Jacobian to machine precision. Roots of~\eqref{eq:delta} are found by a Chebyshev discretization of the delayed signals and refined by Newton iteration on $\Delta(s)$.
+
+\section{Results}
+\textit{Result 1: the two ends of a transient.} Until the smallest delay has elapsed the delayed signals that multiply the gains are zero, so the trajectory is the same for all gains. With integral action the equilibrium requires $e_i=0$, so the state reached after a disturbance contains no gain and no delay. And $\Delta(0)$ factors into a gain-dependent invertible matrix times a matrix without gains, so the replacement level at which a real root crosses the origin is the same for every tuning.
+
+\textit{Result 2: one PLL moves damping.} By~\eqref{eq:delta}, any change of PLL $i$, in delay, gains or all three and of any size, changes $\Delta$ by a rank-one term. Carried through the elimination, it changes the damping operator by
+\begin{equation}
+\delta D=\tfrac12\big(a\,v^{*}+v\,a^{*}\big),\qquad
+\lambda_\pm=\tfrac12\Big[\operatorname{Re}(v^{*}a)\pm\sqrt{\|a\|^{2}\|v\|^{2}-(\operatorname{Im}v^{*}a)^{2}}\,\Big],
+\label{eq:pm}
+\end{equation}
+where $v$ is the path from the machines to the detector of that PLL and $a$ the path from the PLL back to the machines. Unless the two are parallel, $\lambda_+>0>\lambda_-$ and all other eigenvalues vanish: retuning one inverter adds damping to one collective motion and removes it from another. For a device of gain $g$ that measures along a unit vector and acts along another at an angle $\varphi$, $\lambda_\pm=\tfrac g2(\cos\varphi\pm1)$; a converter measures a voltage to which every machine contributes and acts at one bus. When $m$ PLLs change together, at most $m$ motions gain and at most $m$ lose.
+
+\textit{Result 3: a group has a factor that no plant has.} The determinant identity behind the interaction measures of decentralized control~\cite{grosdidier1986,skogestad2005} gives
+\begin{equation}
+\frac{\det T_S}{\det T_0}=\prod_{i\in S}\det\big(I+R_{ii}\big)\cdot\det\big(I+Q\big).
+\label{eq:fac}
+\end{equation}
+The zeros of $\det(I+R_{ii})$ are the roots found by the study of plant $i$ alone. The last factor exists only for sets, and where no local factor vanishes the set has a root exactly where it does. In the smallest instance, two identical loops $\ell(s)=k\,e^{-s\tau}/s$ see a fraction $c<1$ of each other's action through a shared reactance. Each is stable alone for $k\tau<\pi/2$, the collective factor is $1-\big(c\,\ell/(1+\ell)\big)^{2}$, and the pair is stable only for $k(1+c)\tau<\pi/2$. Between the two limits the pair fails through a term that neither plant-level study contains.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=\linewidth]{figs/fig_digest.pdf}
+\caption{IEEE 39-bus system, ten plants. (a) Distance to the reference response after a current step under four other tunings; shaded: before the 40 ms delay has elapsed; the tuning with a 30 ms delay departs at 30 ms. (b) The two nonzero eigenvalues of $\delta D$ when the proportional gain of one PLL is halved, one pair of curves per plant. (c) Critical PLL delay of every study set limited by the PLL mode.}
+\label{fig:digest}
+\end{figure}
+
+\textit{First instants and final state.} After a current step at bus 34, five stable tunings give identical states until the smallest of their delays has elapsed (Fig.~\ref{fig:digest}a). The largest voltage deviation occurs within \TmVpk{} ms and the largest machine acceleration \TmApk{} ms after the disturbance, both before any gain acts, and the steady states solved for the five tunings agree to $\TmFinal$. In the nonlinear model, two retuned runs differ from the reference by $\NnPre$ pu in bus voltage up to 40 ms and by up to $\NnPostHi$ pu between 45 and 50 ms. A real root crosses the origin at a replacement level of \SsRho{}\,\% (\SsMW{} MW) for the reference gains and for seven random sets of gains alike.
+
+\textit{Redistribution.} One PLL was changed at each plant, at \RdFreq{} frequencies from 0.1 to 20 Hz and in \RdChanges{} ways. In all \RdCases{} cases the increment has one positive and one negative eigenvalue and the rank-one form behind~\eqref{eq:pm} holds within $\RdIdErr$ (Fig.~\ref{fig:digest}b). The smaller of the two is \RdRatioMed{} of the larger in the median case, and the loss is the larger one in \RdNetNegPct\,\% of the cases. At the roots the effect is milder, because each PLL root is carried mainly by one plant; still, to first order none of the \RtCases{} single-parameter changes moves all ten PLL roots to the left, whereas a joint retuning that lowers every PLL gain by about a third raises the ten-plant limit from \StFull{} to \JrCrit{} ms.
+
+\textit{Plant-level studies and the set.} For each of the \StSets{} sets of plants the smallest uniform delay that puts a root on the imaginary axis was computed (Table~\ref{tab:delay}, Fig.~\ref{fig:digest}c). Every single-plant study overstates the admissible delay, by \StOverMin\,\% at bus 30 and \StOverMax\,\% at bus 38, and \StOpt{} of the \StProper{} partial studies limited by the PLL mode overstate it by more than 0.05 ms. With delays drawn at random between 30 and 44 ms at every plant, every plant passes its own study in \HdCert{} of \HdN{} cases, and \HdCertBad{} of those are unstable. Buses 35 and 36 lose \StPairLoss{} ms as a pair. The loss is largest for equal tuning, in this pair and in \DpPairs{} others, and falls to \DtLossLo{} ms when one proportional gain is scaled by \DtLo. The nonlinear model agrees: at \StStudy{} ms a load step decays with the PLL active at bus 35 or bus 36 alone and grows at \NnPairRate\persec{} with both, and the ten plants decay at 41 ms and grow at 43 ms. At the critical root of the complete system no local factor vanishes (magnitudes \FcLocMin{} to \FcLocMax); the limit is the local root of bus 30 moved by the other plants. On the two-area four-machine system~\cite{kundur1994} with the same converter share, the four plants tolerate \KuFull{} ms and the single-plant studies \KuOneMin{} to \KuOneMax{} ms, \KuOverMin{} to \KuOverMax\,\% more. For uniform shares from \RbLo{} to \RbHi{} and \RbPatterns{} non-uniform patterns every single-plant study remains optimistic.
+
+\begin{table}[!t]
+\caption{Critical uniform PLL delay on the IEEE 39-bus system (ms)}\label{tab:delay}
+\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Converters modelled in detail & Critical delay\\\midrule
+One plant: lowest (bus 30), median, highest (bus 38) & \StOneMin, \StOneMed, \StOneMax\\
+Buses 35 and 36: each alone; together & \StPairA, \StPairB; \StPair\\
+All ten plants & \StFull\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions and Future Work}
+The PLL tuning of one inverter decides less than a plant-level study assumes. It cannot touch the first instants of a transient, the state that follows it or the replacement level at which a real root crosses the origin, so no requirement on those quantities can be met by retuning the PLL. In between, it moves the damping seen by the remaining machines from one collective motion to another. The delay that a group of plants tolerates contains a collective factor that plant-level studies do not see, so a latency study needs the neighbours of the plant, above all those tuned like it. Electromagnetic-transient simulation is the next check.
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\makeatletter\def\footnotesize{\fontsize{11pt}{13.2pt}\selectfont}\makeatother\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\endgroup
 \end{document}
