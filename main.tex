@@ -39,13 +39,13 @@
 \section{Introduction and Objectives}
 When a synchronous generator is replaced by a grid-following converter, the new plant is tuned and checked at its own point of connection. Its phase-locked loop (PLL), however, follows a voltage that the lines, loads, machines and other converters produce together, so damping and stability belong to the interconnection~\cite{hatziargyriou2021definition}.
 
-System studies find where the limit of the whole network lies. On the IEEE 39-bus system, replacing the generators one by one with PLL-based converters under a common controller loses stability from the sixth machine on~\cite{stanojev2023improving}, and in full-order models the admissible converter share depends on the PLL gains and on where the converters sit~\cite{markovic2021understanding}. With a single converter, a study against an accurate Th\'evenin equivalent errs on the safe side~\cite{conte2025detailed}. Generalized short-circuit ratios read PLL stability from the weakest network mode for identical converters~\cite{dong2019ssa}, and decentralized control measures loop interaction by factorizing the return difference~\cite{grosdidier1986}. None of these separates what a plant-level study can see from what it cannot.
+System studies locate the limit of the whole network: on the IEEE 39-bus system, replacing the generators one by one under a common controller loses stability from the sixth machine on~\cite{stanojev2023improving}, and the admissible converter share depends on the PLL gains and on where the converters sit~\cite{markovic2021understanding}. A single converter against an accurate Th\'evenin equivalent errs on the safe side~\cite{conte2025detailed}, and generalized short-circuit ratios read PLL stability from the weakest network mode for identical converters~\cite{dong2019ssa}. None of these separates what a plant-level study can see from what it cannot.
 
-The question is therefore: \emph{when synchronous generators are replaced by grid-following inverters at unchanged operating points, which properties of the response are fixed by the network as a whole, and so cannot be assigned by tuning each inverter on its own?} The objectives are to measure what plant-level studies miss on the IEEE 39-bus system, to explain it from the structure of the network, and to identify what no PLL tuning can change. The tools are classical; what is new is their exact use for delayed PLLs and the measured consequences for plant-by-plant approval.
+This digest asks which properties of the response are fixed by the network as a whole, and so cannot be assigned by tuning each inverter on its own. It reports three results on the IEEE 39-bus system with ten plants and exact PLL delays: (1) approval plant by plant overstates the delay that the plants tolerate together, in the linear model and in nonlinear simulation; (2) the stability determinant splits exactly into the single-plant studies times one factor of the loops between plants, and only that factor vanishes at the limit; (3) retuning one PLL moves damping between motions of the machines, so it pays only when plants move together, and three properties of the response depend on no tuning at all.
 
 \section{Methods}
 \begin{figure}[!t]
-\centering\includegraphics[width=0.76\linewidth]{figs/fig_unifilar.pdf}
+\centering\includegraphics[width=0.72\linewidth]{figs/fig_unifilar.pdf}
 \caption{IEEE 39-bus system with ten hybrid plants. (a) Delay that each plant tolerates in its own study; the ten together tolerate \StFull{} ms. (b) Graph of plants at the ten-plant limit: the twelve strongest loops between pairs, $|\operatorname{tr}(Q_{ij}Q_{ji})|$, printed on each line and drawn as its width. Bus 30 is in eight of them; buses 30 and 37 carry \FcShareA{} and \FcShareB\,\% of the collective root.}
 \label{fig:sys}
 \end{figure}
@@ -54,52 +54,60 @@ The question is therefore: \emph{when synchronous generators are replaced by gri
 \Delta(s)=sI-A-\sum_i e^{-s\tau_i}\big(\Kp b_{P,i}+\Ki b_{I,i}\big)\,c_i\T .
 \label{eq:delta}
 \end{equation}
-Only the bracket and the delay change with tuning.
 
-\textit{Plant-level studies and the graph of plants.} A plant-level study models one converter in detail and holds the others as fixed current injections. Let $T_0(s)$ be the characteristic matrix of the grid with every converter fixed and $T_S(s)$ the one with the converters of a set $S$ active. Each active converter adds a term, $T_S=T_0+\sum_{i\in S}U_iW_i\T$, with $U_i$ what converter $i$ injects and $W_i$ what it reads. The grid seen from these ports and the interaction between plants are
+\textit{Plant-level studies and the graph of plants.} A plant-level study models one converter in detail and holds the others as fixed current injections. Let $T_0(s)$ be the characteristic matrix of the grid with every converter fixed and $T_S(s)$ the one with the converters of a set $S$ active, $T_S=T_0+\sum_{i\in S}U_iW_i\T$, with $U_i$ what converter $i$ injects and $W_i$ what it reads. The grid seen from these ports and the interaction between plants are
 \begin{equation}
 R=W\T T_0^{-1}U,\qquad Q_{ij}=\big(I+R_{ii}\big)^{-1}R_{ij}\ \ (i\neq j),\qquad Q_{ii}=0 .
 \label{eq:Q}
 \end{equation}
-$R_{ii}$ is the loop that plant $i$ sees in its own study and $R_{ij}$ what plant $j$ does, through the grid, to the signals that plant $i$ reads. $Q$ is the weighted adjacency matrix of a directed graph whose nodes are the plants (Fig.~\ref{fig:sys}b): the edge from $j$ to $i$ carries $Q_{ij}$, and $\operatorname{tr}Q^{k}$ adds the returns around all closed walks of length $k$.
+$R_{ii}$ is the loop that plant $i$ sees in its own study and $R_{ij}$ what plant $j$ does, through the grid, to the signals that plant $i$ reads. $Q$ is the weighted adjacency matrix of a directed graph whose nodes are the plants (Fig.~\ref{fig:sys}b), and $\operatorname{tr}Q^{k}$ adds the returns around all its closed walks of length $k$. The determinant identity of decentralized control~\cite{grosdidier1986} then splits the stability of a set of plants into a local part and a collective part,
+\begin{equation}
+\frac{\det T_S}{\det T_0}=\underbrace{\prod_{i\in S}\det\big(I+R_{ii}\big)}_{\text{single-plant studies}}\cdot\underbrace{\det\big(I+Q\big)}_{\text{loops between plants}}.
+\label{eq:fac}
+\end{equation}
 
-\textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters), with standard machine data, in a 204-state model read from a nonlinear simulation code. All PLLs have $\Kp=28.3$ and $\Ki=246.7$ (2.5 Hz, damping ratio \PlZeta) and a 40 ms delay that lumps the phase lag of the measurement chain. Roots of~\eqref{eq:delta} are found by Chebyshev discretization and Newton refinement.
+\textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters), with standard machine data, in a 204-state model. All PLLs have $\Kp=28.3$ and $\Ki=246.7$ (2.5 Hz, damping ratio \PlZeta) and a 40 ms delay that lumps the phase lag of the measurement chain; against a stiff bus such a PLL alone is stable up to \PlTauc{} ms. Roots of~\eqref{eq:delta} are found by Chebyshev discretization and Newton refinement, and the nonlinear model is integrated with the delays kept exact.
 
 \section{Results}
 \begin{figure}[!t]
-\centering\includegraphics[width=0.74\linewidth]{figs/fig_digest.pdf}
-\caption{IEEE 39-bus system, ten plants. (a) Delay certified by every partial study; the dashed line is the limit of all ten plants together. (b) Halving the proportional gain of one plant: the two damping changes it causes, one pair of curves per plant. (c) Difference between five tunings after a current step at bus 34.}
+\centering\includegraphics[width=0.90\linewidth]{figs/fig_digest.pdf}
+\caption{IEEE 39-bus system, ten plants. (a) Delay certified by each of the \StSets{} partial studies. (b) Factors of~\eqref{eq:fac} on the imaginary axis at the ten-plant limit. (c) PLL error at bus 35 after a 100 MW load step. (d) Halving the proportional gain of one plant: the two damping changes it causes, one pair of curves per plant. (e) Ten-plant delay limit after retuning. (f) Difference between five tunings after a current step at bus 34.}
 \label{fig:digest}
 \end{figure}
-\textit{What plant-by-plant approval misses.} The ten single-plant studies certify \StOneMin{} to \StOneMax{} ms, whereas the ten plants together tolerate \StFull{} ms (Fig.~\ref{fig:sys}, Fig.~\ref{fig:digest}a). Every single-plant study is optimistic, by \StOverMin\,\% for bus 30, the weakest plant, and by up to \StOverMax\,\% for plants whose own study looks comfortable. With delays that differ from plant to plant, \HdCertBad{} of \HdCert{} assignments approved plant by plant were unstable, and no stable one was rejected. Nonlinear simulation agrees: at 44 ms buses 35 and 36 are each stable alone and unstable together, and the ten plants are stable at 41 ms and unstable at 43 ms.
+\begin{table}[!t]
+\caption{Measured results on the IEEE 39-bus system with ten plants}
+\label{tab:res}
+\centering\linespread{1}\fontsize{10pt}{12.5pt}\selectfont
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Plant by plant & Plants together\\
+\midrule
+Delay tolerated & \StOneMin{} to \StOneMax{} ms & \StFull{} ms (ten plants)\\
+Delay assignments approved & \HdCert{} & \HdCertBad{} of them unstable\\
+Factor of~\eqref{eq:fac} at the limit & \FcLocMin{} to \FcLocMax{} (local) & zero (loops)\\
+Buses 35 and 36 & \StPairA{} and \StPairB{} ms & \StPair{} ms\\
+Nonlinear growth rate, 35 and 36 at 44 ms & $-$\NnAloneA{} and $-$\NnAloneB\persec & $+$\NnPairRate\persec{} (linear $+$\NnPairLin)\\
+Nonlinear growth rate, ten plants & & $-$\NnTenLoRate\persec{} at 41 ms, $+$\NnTenHiRate\persec{} at 43 ms\\
+Own-optimum gains, limit of the ten plants & $+$\SfOneMax{} ms (one plant) & \SfAll{} ms (all); \JrCrit{} ms coordinated\\
+Replacement level of the real root & \multicolumn{2}{l}{\SsRho\,\% for every PLL tuning and every inertia}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\textit{Plant-by-plant approval overstates the limit.} The ten single-plant studies certify \StOneMin{} to \StOneMax{} ms, and the ten plants together tolerate \StFull{} ms (Table~\ref{tab:res}, Fig.~\ref{fig:digest}a). Every single-plant study is optimistic, by \StOverMin{} to \StOverMax\,\%. With unequal delays, \HdCertBad{} of \HdCert{} assignments approved plant by plant were unstable, and no stable one was rejected. Nonlinear simulation gives the same verdict and the growth rates of the linear roots (Fig.~\ref{fig:digest}c): at 44 ms buses 35 and 36 each decay alone and grow together, and the ten plants decay at 41 ms and grow at 43 ms.
 
-\textit{Why: a loop between plants.} The determinant identity of decentralized control~\cite{grosdidier1986} splits the stability of a set of plants into a local part and a collective part,
-\begin{equation}
-\frac{\det T_S}{\det T_0}=\underbrace{\prod_{i\in S}\det\big(I+R_{ii}\big)}_{\text{single-plant studies}}\cdot\underbrace{\det\big(I+Q\big)}_{\text{loop between plants}}.
-\label{eq:fac}
-\end{equation}
-The collective factor has three readings on the graph. \emph{Feedback:} if the grid with fixed converters and every plant alone have no unstable root, the set has as many as the curve $\det(I+Q(j\omega))$ encircles the origin, a Nyquist test over the graph of plants. \emph{Closed walks:} $Q$ has no self-loops, so $\log\det(I+Q)=-\sum_{k\ge2}(-1)^{k}\operatorname{tr}(Q^{k})/k$ begins with the round trips between pairs, and it diverges at the limit, where $Q$ has an eigenvalue $-1$. \emph{Schur complement:} with $S'=S\setminus\{i\}$,
+\textit{The limit belongs to the loops between plants.} On the imaginary axis at the ten-plant limit every single-plant factor of~\eqref{eq:fac} stays away from zero and the collective factor vanishes (Fig.~\ref{fig:digest}b), carried by buses 30 and 37 (Fig.~\ref{fig:sys}b). That factor has three readings on the graph. \emph{Feedback:} if the grid with fixed converters and every plant alone have no unstable root, the set has as many as the curve $\det(I+Q(j\omega))$ encircles the origin. \emph{Closed walks:} $\log\det(I+Q)=-\sum_{k\ge2}(-1)^{k}\operatorname{tr}(Q^{k})/k$ begins with the round trips between pairs and diverges at the limit, where $Q$ has an eigenvalue $-1$. \emph{Schur complement:} with $S'=S\setminus\{i\}$,
 \begin{equation}
 \frac{\det T_S}{\det T_{S'}}=\det\Big(I+R_{ii}-R_{iS'}\big(I+R_{S'S'}\big)^{-1}R_{S'i}\Big),
 \label{eq:seq}
 \end{equation}
-so a plant-level study is exact when the neighbouring converters are kept in closed loop; with them fixed, the second term is lost. At the ten-plant limit every local factor stays away from zero (\FcLocMin{} to \FcLocMax) and the collective factor vanishes, carried by buses 30 and 37 (Fig.~\ref{fig:sys}b). The loops are strong: at 40 ms, where the system is stable, the spectral radius of $Q$ reaches \LpRadHi, so a small-gain test would reject a stable design, and at the limit the closed walks grow with their length (\LpWalkTwo, \LpWalkThree{} and \LpWalkFour{} for $k=2,3,4$). With one converter there is no collective factor, which is why the single-converter study of~\cite{conte2025detailed} errs on the safe side.
+so a plant-level study is exact when the neighbouring converters are kept in closed loop. The loops are strong: at 40 ms, where the system is stable, the spectral radius of $Q$ reaches \LpRadHi, so a small-gain test would reject a stable design. Plants tuned alike are the most fragile: buses 35 and 36 lose \DtLossEq{} ms as a pair and \DtLossLo{} ms when one gain is scaled by \DtLo. Removing the delay of buses 30, 37 and 39 hands the limit to that pair, at \HoZone{} ms. Position decides the slack: with the others at 40 ms, bus \SlMinBus{} can take \SlMin{} ms more delay and bus \SlMaxBus{} \SlMax{} ms.
 
-\textit{What the loop implies.} \emph{Plants tuned alike are the most fragile:} buses 35 and 36 tolerate \StPairA{} and \StPairB{} ms alone and \StPair{} ms together, and the loss falls from \DtLossEq{} to \DtLossLo{} ms when one gain is scaled by \DtLo; a perturbation formula built from the single-plant roots ranks the 45 pairs by their loss with a rank correlation of \PdSpear. \emph{Removing the delay of the critical plants hands the limit to the next pair:} with buses 30, 37 and 39 at 0.5 ms, the other seven tolerate \HoZone{} ms, the limit of buses 35 and 36 together. \emph{Position decides the slack:} with the others at 40 ms, one plant can take \SlMin{} ms more delay at bus \SlMinBus{} but \SlMax{} ms more at bus \SlMaxBus.
+\textit{Retuning moves damping and pays only when plants move together.} Any change of one PLL, in delay or gains and of any size, changes the damping that the machines receive by a matrix of rank two, built from the path from the machines to that PLL's detector and the path back. Unless the two paths are parallel, one collective motion of the machines gains damping and another loses it (Fig.~\ref{fig:digest}d); in \RdNetNegPct\,\% of \RdCases{} computed cases the loss exceeds the gain. The gains that maximize the decay of each plant's own study raise the ten-plant limit by at most \SfOneMax{} ms when one plant applies them and to \SfAll{} ms when all ten do, \SfShare\,\% of the gain of a coordinated retuning (Fig.~\ref{fig:digest}e).
 
-\textit{Retuning moves damping instead of adding it.} Any change of one PLL, in delay or gains and of any size, changes the damping that the machines receive by a matrix of rank two, built from the path from the machines to that PLL's detector and the path back. Unless the two paths are parallel, one collective motion of the machines gains damping and another loses it (Fig.~\ref{fig:digest}b), and $m$ coordinated PLLs can help at most $m$ motions. In \RdNetNegPct\,\% of \RdCases{} computed cases the loss exceeds the gain. Retuning therefore pays only when plants move together: the gains that maximize the decay of each plant's own study raise the ten-plant limit by at most \SfOneMax{} ms when one plant applies them, and to \SfAll{} ms when all ten do, \SfShare\,\% of the gain of a coordinated retuning (\JrCrit{} ms, paid with a slower PLL).
-
-\textit{What no tuning changes.} Until the smallest delay has elapsed the delayed signals that multiply the gains are zero, so the trajectory is the same for every tuning; after a current step at bus 34 the largest voltage deviation and machine acceleration occur \TmVpk{} and \TmApk{} ms after the step, while five tunings are still identical (Fig.~\ref{fig:digest}c). With integral action the final state contains no gain, and at $s=0$ the characteristic matrix splits into an invertible matrix with the gains times one without them, so the replacement level at which a real root crosses the origin, \SsRho{}\,\%, is the same for every tuning. Scaling the inertia of the remaining machines from half to four times leaves that level unchanged.
-
-\textit{One PLL and its delay.} Against a stiff bus, and neglecting the 0.5 ms filter, a PLL obeys $s^2+(\Kp s+\Ki)e^{-s\tau}=0$. Its roots cross the imaginary axis only at $\omega^\ast$ and always to the right, so it is stable exactly for
-\begin{equation}
-\tau<\tau_c=\frac{1}{\omega^\ast}\arctan\frac{\Kp\,\omega^\ast}{\Ki},\qquad \omega^{\ast2}=\tfrac12\Big(\Kp^2+\sqrt{\Kp^4+4\Ki^2}\Big),
-\label{eq:one}
-\end{equation}
-and more delay never restores stability. The formula gives \PlTauc{} ms at \PlHz{} Hz; the study of the weakest plant, bus 30, gives \StOneMin{} ms at \PlHz{} Hz.
+\textit{What no tuning changes.} Until the smallest delay has elapsed the delayed signals that multiply the gains are zero, so the trajectory is the same for every tuning: after a current step at bus 34 the largest voltage deviation and machine acceleration occur \TmVpk{} and \TmApk{} ms after the step, while five tunings are still identical (Fig.~\ref{fig:digest}f). With integral action the final state contains no gain, and at $s=0$ the characteristic matrix splits into an invertible matrix with the gains times one without them, so the replacement level at which a real root crosses the origin, \SsRho\,\%, is the same for every tuning and for inertias from half to four times the original.
 
 \section{Conclusions and Future Work}
-Plant-by-plant approval of grid-following converters with delayed PLLs is optimistic, because a group of plants contains a feedback loop over the graph of plants that none of its members shows. Neighbours tuned alike lose most, each plant's own optimum helps only when all plants apply it, and the delay slack varies by a factor of \SlRatio{} with position, so latency requirements should be set by position and checked with the neighbouring converters in closed loop. The response before the delay has elapsed, the final state and the real-root replacement limit depend on no PLL gain and belong to planning. With fast PLLs (5 ms) the limit becomes local, within \XrGapPct\,\% of the weakest single-plant study. All results are phasor-domain, computed in Julia (PowerDynamics.jl); electromagnetic transients, current limits and larger networks remain.
+Plant-by-plant approval of grid-following converters with delayed PLLs is optimistic, because a group of plants contains feedback loops over the graph of plants that none of its members shows. Latency requirements should therefore be set by position and checked with the neighbouring converters in closed loop, and retuning should be coordinated. The response before the delay has elapsed, the final state and the real-root replacement limit depend on no PLL gain and belong to planning. All results are phasor-domain, computed in Julia (PowerDynamics.jl); electromagnetic transients, current limits and larger networks remain.
 
 \begingroup
 \renewcommand{\baselinestretch}{1}
