@@ -32,7 +32,7 @@
 \maketitle
 \vspace{-20pt}
 \noindent{\linespread{1}\fontsize{12pt}{14.4pt}\selectfont
-\textit{\textbf{Abstract}} --- Grid-following inverters are usually tuned and approved one plant at a time, but every phase-locked loop (PLL) follows a voltage that depends on the whole network. This work studies the IEEE 39-bus system with ten hybrid plants and exact PLL delays. Each single-plant study accepts more delay than the ten plants tolerate together, and \HdCertBad{} of \HdCert{} delay settings accepted plant by plant are unstable. The cause is the interaction between plants, a separate factor of the stability determinant that no single-plant study includes. The error grows with the share of generation that is replaced. Retuning one plant adds damping to one motion of the machines, removes it from another and gains little margin. A common reduction of all PLL gains recovers \JrUniShare{} percent of the improvement of a coordinated design. The response before the first delay and the maximum uniform replacement level do not depend on the PLL gains.\par}
+\textit{\textbf{Abstract}} --- Grid-following inverters are tuned and approved one plant at a time, but every phase-locked loop (PLL) follows a voltage that depends on the whole network. This work studies the IEEE 39-bus system with ten hybrid plants and exact PLL delays. Each single-plant study accepts more delay than the plant tolerates with the other plants active, and \HdCertBad{} of \HdCert{} delay settings accepted plant by plant are unstable. The cause is the interaction between plants, a separate factor of the stability determinant that no single-plant study includes. The error grows with the replaced share of generation. Retuning one plant adds damping to one motion of the machines, removes it from another and gains little margin. A common reduction of all PLL gains recovers \JrUniShare{} percent of the improvement of a coordinated design. The response before the first delay and the maximum uniform replacement level do not depend on the PLL gains.\par}
 \vspace{4pt}
 \noindent\textit{\textbf{Keywords}} --- Grid-following inverters, phase-locked loop, generator replacement, time delay, damping, small-signal stability.
 
@@ -45,7 +45,7 @@ This digest studies the stability and the transient response of a network in whi
 
 \section{Methods}
 \begin{figure}[!t]
-\centering\includegraphics[width=0.62\linewidth]{figs/fig_unifilar.pdf}
+\centering\includegraphics[width=0.61\linewidth]{figs/fig_unifilar.pdf}
 \caption{IEEE 39-bus system with ten hybrid plants. (a) Delay limit of each plant in its own study, in ms. The ten plants together tolerate \StFull{} ms. (b) Interaction between pairs of plants at the stability limit, $|\operatorname{tr}(Q_{ij}Q_{ji})|$, for the twelve strongest pairs. Buses 30 and 37 hold \FcShareA{} and \FcShareB\,\% of the eigenvector of $Q$ that becomes unstable.}
 \label{fig:sys}
 \end{figure}
@@ -55,7 +55,7 @@ This digest studies the stability and the transient response of a network in whi
 \label{eq:delta}
 \end{equation}
 
-\textit{Single-plant studies and interaction between plants.} In a single-plant study one converter is modelled in detail and the other converters are represented as constant current injections. Let $T_0(s)$ be the characteristic matrix of the grid when all converters are constant, and $T_S(s)$ the matrix when the converters of a set $S$ are active. Then $T_S=T_0+\sum_{i\in S}U_iW_i\T$, where $U_i$ describes what converter $i$ injects and $W_i$ what it measures. The grid and the interaction between plants are described by
+\textit{Single-plant studies and interaction between plants.} In a single-plant study one converter is modelled in detail and the other converters are constant current injections that do not respond to the voltage. Let $T_0(s)$ be the characteristic matrix of the grid when all converters are constant, and $T_S(s)$ the matrix when the converters of a set $S$ are active. Then $T_S=T_0+\sum_{i\in S}U_iW_i\T$, where $U_i$ describes what converter $i$ injects and $W_i$ what it measures. The grid and the interaction between plants are described by
 \begin{equation}
 R=W\T T_0^{-1}U,\qquad Q_{ij}=\big(I+R_{ii}\big)^{-1}R_{ij}\ \ (i\neq j),\qquad Q_{ii}=0 .
 \label{eq:Q}
@@ -69,7 +69,7 @@ Here $R_{ii}$ is the loop that plant $i$ sees in its own study, and $R_{ij}$ is 
 \textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters) in a model with 204 states. All PLLs have $\Kp=28.3$ and $\Ki=246.7$ and a delay of 40 ms that represents the phase lag of the measurement chain.
 
 \begin{figure}[!t]
-\centering\includegraphics[width=0.76\linewidth]{figs/fig_digest.pdf}
+\centering\includegraphics[width=0.75\linewidth]{figs/fig_digest.pdf}
 \caption{IEEE 39-bus system, ten plants. (a) Delay limit against the replacement level. (b) Factors of~\eqref{eq:fac} on the imaginary axis at the ten-plant limit. (c) PLL error at bus 35 after a 100 MW load step. (d) Change in damping when the proportional gain of one plant is halved. (e) Ten-plant delay limit after retuning. (f) Difference from the reference tuning after a current step at bus 34.}
 \label{fig:digest}
 \end{figure}
@@ -81,9 +81,9 @@ Here $R_{ii}$ is the loop that plant $i$ sees in its own study, and $R_{ij}$ is 
 \toprule
  & Plant by plant & Plants together\\
 \midrule
-Delay limit & \StOneMin{} to \StOneMax{} ms & \StFull{} ms (ten plants)\\
+Delay limit, same delay in all plants & \StOneMin{} to \StOneMax{} ms & \StFull{} ms\\
+Delay limit of one plant, others at 40 ms & \StOneMin{} to \StOneMax{} ms & \CdMin{} to \CdMax{} ms\\
 Delay settings accepted & \HdCert{} & \HdCertBad{} of them unstable\\
-Factor of~\eqref{eq:fac} at the limit & \FcLocMin{} to \FcLocMax{} (local) & zero (interaction)\\
 Buses 35 and 36 & \StPairA{} and \StPairB{} ms & \StPair{} ms\\
 Growth rate at 44 ms, 35 and 36 & $-$\NnAloneA{} and $-$\NnAloneB\persec & $+$\NnPairRate\persec{} (linear $+$\NnPairLin)\\
 Limit after retuning & $+$\SfOneMax{} ms (one plant) & \JrUni{} ms (common), \JrCrit{} ms (coordinated)\\
@@ -92,7 +92,7 @@ Maximum replacement level & \multicolumn{2}{l}{\SsRho\,\% for all gains and iner
 \end{tabular}
 \end{table}
 \section{Results}
-\textit{Single-plant studies overestimate the stability margin.} The delay limit is the delay at which the first root crosses the imaginary axis when the delay of all PLLs is increased. The ten single-plant studies give limits between \StOneMin{} and \StOneMax{} ms, but the ten plants together are stable only up to \StFull{} ms (Table~\ref{tab:res}). The error is \StOverMax\,\% for the plant with the largest margin and \StOverMin\,\% for the weakest one, so a larger margin in the study does not mean a safer plant. The error also grows with the replacement level (Fig.~\ref{fig:digest}a). When the power supplied through converters increases from 25 to 93\,\%, the limit of the ten plants stays between \RbUniLo{} and \RbUniHi{} ms, but the largest single-plant limit goes from \RbOverLo{} to \RbOverHi\,\% above it. Each plant therefore looks safer as more generation is replaced, but the system is not. With delays chosen at random between 30 and 44 ms, \HdCertBad{} of the \HdCert{} combinations that pass every single-plant study (13\,\%) are unstable. In nonlinear simulation at 44 ms, the oscillation after a load step decays when bus 35 or bus 36 is studied alone and grows when both are active, at the rate of the linear root (Fig.~\ref{fig:digest}c). On the two-area system, four plants tolerate \KuFull{} ms together and at least \KuOneMin{} ms alone.
+\textit{Single-plant studies overestimate the stability margin.} The delay limit is the delay at which the first root crosses the imaginary axis. The ten single-plant studies give limits between \StOneMin{} and \StOneMax{} ms. With the same delay in all plants, the ten plants together are stable only up to \StFull{} ms (Table~\ref{tab:res}). When the delay of one plant is increased and the other nine stay active at 40 ms, that plant tolerates between \CdMin{} and \CdMax{} ms, which is less than in its own study for all ten plants. The study overestimates the room above 40 ms by \CdOverLo{} to \CdOverHi\,\%. For bus \CdBus{} it gives \CdBusOwn{} ms and the network allows \CdBusNet{} ms. The error grows with the replacement level (Fig.~\ref{fig:digest}a). From 25 to 93\,\% of power through converters, the limit of the ten plants stays between \RbUniLo{} and \RbUniHi{} ms, but the largest single-plant limit goes from \RbOverLo{} to \RbOverHi\,\% above it. Each plant therefore looks safer as more generation is replaced, but the system is not. With delays chosen at random between 30 and 44 ms, \HdCertBad{} of the \HdCert{} combinations that pass every single-plant study (13\,\%) are unstable. In nonlinear simulation at 44 ms, the oscillation after a load step decays when bus 35 or bus 36 is studied alone and grows when both are active, at the rate of the linear root (Fig.~\ref{fig:digest}c). On the two-area system, four plants tolerate \KuFull{} ms together and at least \KuOneMin{} ms alone.
 
 \textit{The instability is caused by the interaction between plants.} At the stability limit of the ten plants, all single-plant factors of~\eqref{eq:fac} are nonzero, between \FcLocMin{} and \FcLocMax, and only the interaction factor becomes zero (Fig.~\ref{fig:digest}b). The unstable oscillation is therefore produced by the plants acting on each other. Improving the weakest plants does not help, because without the delay of buses 30, 37 and 39 the limit is still \HoZone{} ms.
 
@@ -103,11 +103,11 @@ The interaction factor can be understood in three ways. First, it is a feedback 
 \end{equation}
 and the last term is missing when the other converters are constant. A single-plant study is therefore correct only with the other converters in closed loop.
 
-The interaction is strongest between plants with the same tuning, which oscillate at the same frequency. Buses 35 and 36 lose \DtLossEq{} ms as a pair, and only \DtLossLo{} ms when the proportional gain of one of them is multiplied by \DtLo, so identical PLL settings are the least favourable choice.
+The interaction is strongest between plants with the same tuning. Buses 35 and 36 lose \DtLossEq{} ms as a pair, and only \DtLossLo{} ms when the proportional gain of one of them is multiplied by \DtLo, so identical PLL settings are the least favourable choice.
 
 \textit{Retuning one PLL moves damping between machine motions.} A change in one PLL modifies the damping that the machines receive, and this change has only two nonzero eigenvalues, one positive and one negative (Fig.~\ref{fig:digest}d). One direction of machine motion therefore gains damping and another loses it, and in \RdNetNegPct\,\% of the cases the loss is larger than the gain. The retuned plant does not see this loss, and the gains that are optimal for one plant increase the ten-plant limit by only \SfOneMax{} ms. When all ten plants use them, the limit is \SfAll{} ms, which is \SfShare\,\% of the improvement of the best coordinated design found. Multiplying all gains by 0.65 gives \JrUni{} ms, which is \JrUniShare\,\% of it (Fig.~\ref{fig:digest}e). Its cost is a slower PLL, with a bandwidth of \JcBw{} instead of \JcBwRef{} Hz. A simple common rule therefore recovers almost all the margin, and retuning one plant very little.
 
-\textit{Gains, inertia and maximum replacement level.} Before the shortest delay has passed, the PLL gains have no effect on the response, and the largest voltage deviation and machine acceleration after a current step occur within \TmApk{} ms (Fig.~\ref{fig:digest}f). When all plants are replaced in the same proportion, a real root reaches the origin at \SsRho\,\% for the eight gain sets tested, so in this system about 5\,\% of the scheduled power must remain on synchronous machines. With \InKmin{} to \InKmax{} times the inertia in the remaining machines, the maximum replacement level is the same and the delay limit stays between \InLo{} and \InHi{} ms. With a fast PLL and a 5 ms delay, the ten plants tolerate a PLL \XrFullG{} times faster than the reference. The weakest single-plant study is then within \XrGapPct\,\% of that value, so the interaction is strongest for slow PLLs.
+\textit{Gains, inertia and maximum replacement level.} Before the shortest delay has passed, the PLL gains have no effect on the response, and the largest voltage deviation and machine acceleration after a current step occur within \TmApk{} ms (Fig.~\ref{fig:digest}f). When all plants are replaced in the same proportion, a real root reaches the origin at \SsRho\,\% for the eight gain sets tested, so in this system about 5\,\% of the scheduled power must remain on synchronous machines. With \InKmin{} to \InKmax{} times the inertia in the remaining machines, the maximum replacement level is the same and the delay limit stays between \InLo{} and \InHi{} ms. With a fast PLL and a 5 ms delay, the weakest single-plant study is within \XrGapPct\,\% of the ten-plant limit, so the interaction is strongest for slow PLLs.
 
 \section{Conclusions and Future Work}
 When synchronous generators are replaced by grid-following converters, the stability limit of the group of plants is decided by the interaction between the plants, and single-plant studies do not include it. Plants should therefore be checked with the neighbouring converters in closed loop, and retuning should be a common requirement. All results come from phasor-domain models in Julia (PowerDynamics.jl), without electromagnetic transients or current limits.
