@@ -1,0 +1,9 @@
+% --------------------------------------------------------------------------------------
+% Result 3: retuning one PLL moves damping, a common rule recovers the margin
+% --------------------------------------------------------------------------------------
+\textit{Retuning one PLL moves damping, and a common rule recovers the margin.} A change in one PLL modifies the damping that the machines receive, and the change has two nonzero eigenvalues, one positive and one negative (Fig.~\ref{fig:digest}d).
+One direction of machine motion gains damping and another loses it, and in \RdNetNegPct\,\% of the cases the loss is larger than the gain.
+The retuned plant does not see this loss in its own study, and the gains that are optimal for one plant increase the ten-plant limit by only \SfOneMax{} ms.
+In contrast, multiplying the gains of all plants by 0.65 raises the limit from \StFull{} to \JrUni{} ms, which is one third more delay (Fig.~\ref{fig:digest}e).
+A coordinated design of the twenty gains reaches \JrCrit{} ms, so the simple rule gives \JrUniShare\,\% of that gain.
+The price is a slower PLL, with a bandwidth of \JcBw{} instead of \JcBwRef{} Hz.

@@ -1,0 +1,20 @@
+% --------------------------------------------------------------------------------------
+% Table I: main results (placed here so that it opens the Results page)
+% --------------------------------------------------------------------------------------
+\begin{table}[!t]
+    \caption{Main results on the IEEE 39-bus system with ten plants}
+    \label{tab:res}
+    \centering
+    \linespread{1}\fontsize{10pt}{12.5pt}\selectfont
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+         & Plant by plant & Plants together\\
+        \midrule
+        Delay limit, same delay in all plants & \StOneMin{} to \StOneMax{} ms & \StFull{} ms\\
+        Delay limit of one plant, others at 40 ms & \StOneMin{} to \StOneMax{} ms & \CdMin{} to \CdMax{} ms\\
+        Buses 35 and 36 & \StPairA{} and \StPairB{} ms & \StPair{} ms\\
+        Growth rate at 44 ms, 35 and 36 & $-$\NnAloneA{} and $-$\NnAloneB\persec & $+$\NnPairRate\persec{} (linear $+$\NnPairLin)\\
+        Limit after retuning & $+$\SfOneMax{} ms (one plant) & \JrUni{} ms (common), \JrCrit{} ms (coordinated)\\
+        \bottomrule
+    \end{tabular}
+\end{table}

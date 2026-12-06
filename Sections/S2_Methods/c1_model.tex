@@ -1,0 +1,11 @@
+% --------------------------------------------------------------------------------------
+% Model and characteristic matrix, eq. (1)
+% --------------------------------------------------------------------------------------
+\textit{Model.} Plant $i$ is hybrid and supplies a share $\rho_i$ of its scheduled power, called the replacement level, through a grid-following converter and the rest through its synchronous machine, so the power flow does not change.
+Each PLL has gains $\Kp$ and $\Ki$ and measures its phase-detector signal $c_i\T x$ with a delay $\tau_i$.
+The matrix $A$ contains the machines with their controllers, the network, the loads and the converter dynamics.
+The delays are exact in the characteristic matrix
+\begin{equation}
+    \Delta(s)=sI-A-\sum_i e^{-s\tau_i}\big(\Kp b_{P,i}+\Ki b_{I,i}\big)\,c_i\T .
+    \label{eq:delta}
+\end{equation}

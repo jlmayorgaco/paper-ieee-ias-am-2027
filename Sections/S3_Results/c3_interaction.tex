@@ -1,0 +1,18 @@
+% --------------------------------------------------------------------------------------
+% Result 2: the limit is set by the interaction between plants, eq. (4)
+% --------------------------------------------------------------------------------------
+\textit{The stability limit is set by the interaction between plants.} At the stability limit of the ten plants, all single-plant factors of~\eqref{eq:fac} are nonzero, between \FcLocMin{} and \FcLocMax, and the interaction factor is zero (Fig.~\ref{fig:digest}b).
+The unstable oscillation therefore belongs to the group.
+
+The interaction factor has two simple forms.
+For two plants it is $\det(I-Q_{ij}Q_{ji})$, so the pair reaches its limit when the path from plant $j$ to plant $i$ and back has an eigenvalue equal to 1.
+For one plant among the others, with $S'=S\setminus\{i\}$,
+\begin{equation}
+    \frac{\det T_S}{\det T_{S'}}=\det\Big(I+R_{ii}-R_{iS'}\big(I+R_{S'S'}\big)^{-1}R_{S'i}\Big),
+    \label{eq:seq}
+\end{equation}
+and the last term is the path through the other plants, which is missing when they are constant.
+A single-plant study is exact only with the other converters in closed loop.
+The interaction is strongest between plants with the same tuning.
+Buses 35 and 36 lose \DtLossEq{} ms as a pair, which is one tenth of their limit, and only \DtLossLo{} ms when the proportional gain of one of them is multiplied by \DtLo.
+Different settings in neighbouring plants therefore reduce the interaction.

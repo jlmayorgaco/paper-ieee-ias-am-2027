@@ -1,0 +1,20 @@
+% --------------------------------------------------------------------------------------
+% Single-plant studies, interaction matrix Q and factorization, eqs. (2)-(3)
+% --------------------------------------------------------------------------------------
+\textit{Single-plant studies and interaction between plants.} In a single-plant study one converter is modelled in detail and the other converters are constant current phasors in the network frame.
+Let $T_0(s)$ be the characteristic matrix of the grid when all converters are constant, and $T_S(s)$ the matrix when the converters of a set $S$ are active.
+Then $T_S=T_0+\sum_{i\in S}U_iW_i\T$, where $U_i$ describes what converter $i$ injects and $W_i$ what it measures.
+Define
+\begin{equation}
+    R=W\T T_0^{-1}U,\qquad Q_{ij}=\big(I+R_{ii}\big)^{-1}R_{ij}\ \ (i\neq j),\qquad Q_{ii}=0 .
+    \label{eq:Q}
+\end{equation}
+Here $R_{ii}$ is the loop that plant $i$ sees in its own study, and $R_{ij}$ is the effect of plant $j$ on plant $i$.
+The matrix $Q$ is a weighted directed graph whose nodes are the plants (Fig.~\ref{fig:sys}b).
+The determinant identity of decentralized control~\cite{grosdidier1986} separates the stability of a group of plants into a local part and an interaction part,
+\begin{equation}
+    \frac{\det T_S}{\det T_0}=\underbrace{\prod_{i\in S}\det\big(I+R_{ii}\big)}_{\text{single-plant studies}}\cdot\underbrace{\det\big(I+Q\big)}_{\text{interaction between plants}}.
+    \label{eq:fac}
+\end{equation}
+A group of plants that pass their own studies is therefore at its stability limit when $Q(j\omega)$ has an eigenvalue equal to $-1$ at some frequency.
+This is a property of the graph of plants, and the eigenvector shows which plants take part.

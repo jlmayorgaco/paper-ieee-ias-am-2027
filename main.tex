@@ -1,117 +1,168 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                            IEEE IAS ANNUAL MEETING 2027                            %%
+%%                 DOCUMENT: DIGEST (ANONYMOUS, DOUBLE-BLIND REVIEW)                  %%
+%%              LAYOUT: LETTER, ONE COLUMN, 12 PT, 1.5 SPACING, 5 PAGES               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%% Import Required Packages %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+
 \documentclass[letterpaper,12pt,onecolumn,conference]{IEEEtran}
-% IASAM 2027 digest layout (anonymous, single column, 12 pt body at 1.5 spacing, references 11 pt at 1.2 spacing).
-\usepackage{cite,amsmath,amssymb,graphicx,booktabs,geometry,float}
-\usepackage[english]{babel}
-\usepackage{caption,indentfirst,xcolor}
+\usepackage[english]{babel}   % Hyphenation rules
+\usepackage{geometry}         % Page size and margins
+\usepackage{cite}             % Manages reference citations
+\usepackage{amsmath}          % Required for mathematical equations
+\usepackage{amssymb}          % Mathematical symbols
+\usepackage{graphicx}         % Figures
+\usepackage{booktabs}         % Table rules
+\usepackage{float}            % Float placement
+\usepackage{caption}          % Caption format
+\usepackage{indentfirst}      % Indents the first paragraph of each section
+\usepackage{xcolor}           % Colours
+
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%% Configurations and Settings %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+
+% Page layout: letter paper, 1 in margins, 12 pt body at 1.5 spacing
 \geometry{letterpaper,margin=1in}
 \linespread{1.45}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{3pt}\setlength{\belowcaptionskip}{0pt}
-\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+
+% Space around floats and captions
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Float placement
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+
+% Captions: 10 pt, centred
 \DeclareCaptionFont{tenpt}{\fontsize{10pt}{12pt}\selectfont}
-\captionsetup{font=tenpt,labelsep=colon,justification=centering}\captionsetup[figure]{name=Figure}\captionsetup[table]{name=Table,position=top,skip=3pt}
+\captionsetup{font=tenpt,labelsep=colon,justification=centering}
+\captionsetup[figure]{name=Figure}
+\captionsetup[table]{name=Table,position=top,skip=3pt}
+
+% Line and page breaking
 \emergencystretch=2em
-\clubpenalty=3000 \widowpenalty=3000 \raggedbottom
-\abovedisplayskip=4pt plus 2pt minus 2pt\belowdisplayskip=4pt plus 2pt minus 2pt
-\abovedisplayshortskip=2pt\belowdisplayshortskip=3pt
+\clubpenalty=3000
+\widowpenalty=3000
+\raggedbottom
+
+% Space around equations
+\abovedisplayskip=4pt plus 2pt minus 2pt
+\belowdisplayskip=4pt plus 2pt minus 2pt
+\abovedisplayshortskip=2pt
+\belowdisplayshortskip=3pt
+
+% Anonymous PDF: no dates, no creator, no file names of the figures
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfinfo{/Creator () /Producer ()}
 \pdfsuppressptexinfo=-1
+
+% Title: 24 pt bold at single spacing
 \makeatletter
-\def\@maketitle{\begin{center}{\linespread{1}\fontsize{24pt}{29pt}\selectfont\bfseries\@title\par}\end{center}}
+\def\@maketitle{%
+    \begin{center}
+        {\linespread{1}\fontsize{24pt}{29pt}\selectfont\bfseries\@title\par}
+    \end{center}}
 \makeatother
-\newcommand{\persec}{\ensuremath{\,\mathrm{s}^{-1}}}
-\newcommand{\T}{^{\mathsf T}}
-\newcommand{\Kp}{K_{P}}
-\newcommand{\Ki}{K_{I}}
+
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%% Notation and Numbers %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+
+\newcommand{\persec}{\ensuremath{\,\mathrm{s}^{-1}}}   % Unit of a growth rate
+\newcommand{\T}{^{\mathsf T}}                          % Transpose
+\newcommand{\Kp}{K_{P}}                                % Proportional gain of the PLL
+\newcommand{\Ki}{K_{I}}                                % Integral gain of the PLL
+
+% Every number of the text is a macro written by the model scripts
 \input{numbers.tex}
-\title{Network-Level Limits of Local Inverter Tuning in the Replacement of Synchronous Generators by Grid-Following Converters}
-\author{}
+
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%% Begin Document %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+
+\title{%
+    Network-Level Limits of Local Inverter Tuning in the Replacement of
+    Synchronous Generators by Grid-Following Converters}
+\author{}   % Anonymous submission
 \date{}
+
 \begin{document}
-\maketitle
-\vspace{-20pt}
-\noindent{\linespread{1}\fontsize{12pt}{14.4pt}\selectfont
-\textit{\textbf{Abstract}} --- Grid-following inverters are tuned and approved one plant at a time, but every phase-locked loop (PLL) follows a voltage that depends on the whole network. This work shows what this practice misses when synchronous generators are replaced by converters. The stability condition separates into one factor per plant and one factor for the interaction between plants, and single-plant studies contain only the first. On the IEEE 39-bus system with ten hybrid plants, the interaction factor sets the stability limit. Each plant tolerates less PLL delay than its own study accepts, and the study gives up to \CdOverHi{} percent more room than the network allows. Retuning one plant only moves damping between machine motions, while a common rule raises the delay limit by one third. The first instants of a disturbance and the maximum replacement level are fixed by the network and cannot be changed by tuning or inertia.\par}
-\vspace{4pt}
-\noindent\textit{\textbf{Keywords}} --- Grid-following inverters, phase-locked loop, generator replacement, time delay, damping, small-signal stability.
 
-\section{Introduction and Objectives}
-When a synchronous generator is replaced by a grid-following converter, the new plant is tuned and tested at its own point of connection, but its phase-locked loop (PLL) follows a voltage that is produced by the lines, loads, machines and other converters together. Damping and stability are therefore properties of the interconnected system~\cite{hatziargyriou2021definition}.
+    %%%%%%%% TITLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \maketitle
+    \vspace{-20pt}
 
-In the replacement sequence of~\cite{stanojev2023improving} on the IEEE 39-bus system, stability is lost at the sixth replaced generator, and the converter share that can be reached depends on the PLL gains and on the location of the converters~\cite{markovic2021understanding}. The interaction between PLLs through the grid has been related to the grid structure~\cite{huang2022impacts} and analysed for two converters~\cite{zou2021interactions}. What is missing is a way to see how much of a single-plant study remains valid in the network.
+    %%%%%%%% ABSTRACT (150 words at most, no symbols) %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \noindent{\linespread{1}\fontsize{12pt}{14.4pt}\selectfont
+    \textit{\textbf{Abstract}} ---
+    Grid-following inverters are tuned and approved one plant at a time, but every phase-locked loop (PLL) follows a voltage that depends on the whole network.
+    This work shows what this practice misses when synchronous generators are replaced by converters.
+    The stability condition separates into one factor per plant and one factor for the interaction between plants, and single-plant studies contain only the first.
+    On the IEEE 39-bus system with ten hybrid plants, the interaction factor sets the stability limit.
+    Each plant tolerates less PLL delay than its own study accepts, and the study gives up to \CdOverHi{} percent more room than the network allows.
+    Retuning one plant only moves damping between machine motions, while a common rule raises the delay limit by one third.
+    The first instants of a disturbance and the maximum replacement level are fixed by the network and cannot be changed by tuning or inertia.
+    \par}
+    \vspace{4pt}
 
-This digest studies the stability and the transient response of a network in which synchronous generators are replaced by grid-following converters, with three contributions. First, the stability condition is the product of one factor per plant and one interaction factor, which depends only on a weighted graph of the plants. Second, this factor sets the stability limit of the IEEE 39-bus system with ten plants, and the error of single-plant studies is measured. Third, the properties that tuning cannot change are identified, and a common retuning rule is given.
+    %%%%%%%% KEYWORDS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \noindent\textit{\textbf{Keywords}} ---
+    Grid-following inverters, phase-locked loop, generator replacement, time delay, damping, small-signal stability.
 
-\section{Methods}
-\begin{figure}[!t]
-\centering\includegraphics[width=0.61\linewidth]{figs/fig_unifilar.pdf}
-\caption{IEEE 39-bus system with ten hybrid plants. (a) Delay limit of each plant in its own study, in ms. The ten plants together tolerate \StFull{} ms. (b) Interaction between pairs of plants at the stability limit, $|\operatorname{tr}(Q_{ij}Q_{ji})|$, for the twelve strongest pairs. Buses 30 and 37 hold \FcShareA{} and \FcShareB\,\% of the eigenvector of $Q$ for the eigenvalue $-1$.}
-\label{fig:sys}
-\end{figure}
-\textit{Model.} Plant $i$ is hybrid and supplies a share $\rho_i$ of its scheduled power, called the replacement level, through a grid-following converter and the rest through its synchronous machine, so the power flow does not change. Each PLL has gains $\Kp$ and $\Ki$ and measures its phase-detector signal $c_i\T x$ with a delay $\tau_i$. The matrix $A$ contains the machines with their controllers, the network, the loads and the converter dynamics. The delays are exact in the characteristic matrix
-\begin{equation}
-\Delta(s)=sI-A-\sum_i e^{-s\tau_i}\big(\Kp b_{P,i}+\Ki b_{I,i}\big)\,c_i\T .
-\label{eq:delta}
-\end{equation}
+    % ===============================
+    % SECTION 1: INTRODUCTION AND OBJECTIVES
+    % ===============================
+    \section{Introduction and Objectives}
+        \input{Sections/S1_Introduction/c0_context.tex}
 
-\textit{Single-plant studies and interaction between plants.} In a single-plant study one converter is modelled in detail and the other converters are constant current phasors in the network frame. Let $T_0(s)$ be the characteristic matrix of the grid when all converters are constant, and $T_S(s)$ the matrix when the converters of a set $S$ are active. Then $T_S=T_0+\sum_{i\in S}U_iW_i\T$, where $U_i$ describes what converter $i$ injects and $W_i$ what it measures. Define
-\begin{equation}
-R=W\T T_0^{-1}U,\qquad Q_{ij}=\big(I+R_{ii}\big)^{-1}R_{ij}\ \ (i\neq j),\qquad Q_{ii}=0 .
-\label{eq:Q}
-\end{equation}
-Here $R_{ii}$ is the loop that plant $i$ sees in its own study, and $R_{ij}$ is the effect of plant $j$ on plant $i$. The matrix $Q$ is a weighted directed graph whose nodes are the plants (Fig.~\ref{fig:sys}b). The determinant identity of decentralized control~\cite{grosdidier1986} separates the stability of a group of plants into a local part and an interaction part,
-\begin{equation}
-\frac{\det T_S}{\det T_0}=\underbrace{\prod_{i\in S}\det\big(I+R_{ii}\big)}_{\text{single-plant studies}}\cdot\underbrace{\det\big(I+Q\big)}_{\text{interaction between plants}}.
-\label{eq:fac}
-\end{equation}
-A group of plants that pass their own studies is therefore at its stability limit when $Q(j\omega)$ has an eigenvalue equal to $-1$ at some frequency. This is a property of the graph of plants, and the eigenvector shows which plants take part.
+        \input{Sections/S1_Introduction/c1_related_work.tex}
 
-\textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters) in a phasor model with 204 states, built in Julia with PowerDynamics.jl. All PLLs have $\Kp=28.3$ and $\Ki=246.7$ and a delay of 40 ms that represents the phase lag of the measurement chain. The delay limit is the delay at which the first root of~\eqref{eq:delta} crosses the imaginary axis, found by bisection on the rightmost root.
+        \input{Sections/S1_Introduction/c2_contributions.tex}
 
-\begin{table}[!t]
-\caption{Main results on the IEEE 39-bus system with ten plants}
-\label{tab:res}
-\centering\linespread{1}\fontsize{10pt}{12.5pt}\selectfont
-\begin{tabular}{@{}lll@{}}
-\toprule
- & Plant by plant & Plants together\\
-\midrule
-Delay limit, same delay in all plants & \StOneMin{} to \StOneMax{} ms & \StFull{} ms\\
-Delay limit of one plant, others at 40 ms & \StOneMin{} to \StOneMax{} ms & \CdMin{} to \CdMax{} ms\\
-Buses 35 and 36 & \StPairA{} and \StPairB{} ms & \StPair{} ms\\
-Growth rate at 44 ms, 35 and 36 & $-$\NnAloneA{} and $-$\NnAloneB\persec & $+$\NnPairRate\persec{} (linear $+$\NnPairLin)\\
-Limit after retuning & $+$\SfOneMax{} ms (one plant) & \JrUni{} ms (common), \JrCrit{} ms (coordinated)\\
-\bottomrule
-\end{tabular}
-\end{table}
-\section{Results}
-\textit{Single-plant studies overestimate the stability margin.} The ten single-plant studies give delay limits between \StOneMin{} and \StOneMax{} ms (Table~\ref{tab:res}), and the network allows less in every case. With the same delay in all plants, the ten plants are stable only up to \StFull{} ms, which is below the lowest single-plant limit. When only one plant changes its delay and the other nine stay active at 40 ms, it tolerates between \CdMin{} and \CdMax{} ms. Its own study gives \CdOverLo{} to \CdOverHi\,\% more room above 40 ms than the network allows. For bus \CdBus{} the study gives \CdBusOwn{} ms and the network \CdBusNet{} ms, so almost half of the approved room is not there. The gap grows with the replacement level (Fig.~\ref{fig:digest}a). From 25 to 93\,\% of power through converters, the ten-plant limit stays between \RbUniLo{} and \RbUniHi{} ms, while the largest single-plant limit goes from \RbOverLo{} to \RbOverHi\,\% above it. More replacement makes the studies more optimistic and the system no more tolerant. With random delays between 30 and 44 ms, \HdCertBad{} of the \HdCert{} combinations that pass every single-plant study are unstable. In nonlinear simulation at 44 ms, the oscillation after a load step decays when bus 35 or bus 36 is studied alone and grows when both are active (Fig.~\ref{fig:digest}c). On the two-area system, four plants tolerate \KuFull{} ms together and at least \KuOneMin{} ms alone.
+    % ===============================
+    % SECTION 2: METHODS
+    % ===============================
+    \section{Methods}
+        \input{Sections/S2_Methods/c0_fig_system.tex}
+        \input{Sections/S2_Methods/c1_model.tex}
 
-\begin{figure}[!t]
-\centering\includegraphics[width=0.75\linewidth]{figs/fig_digest.pdf}
-\caption{IEEE 39-bus system, ten plants. (a) Delay limit against the replacement level. (b) Factors of~\eqref{eq:fac} on the imaginary axis at the ten-plant limit. (c) PLL error at bus 35 after a 100 MW load step. (d) Change in damping when the proportional gain of one plant is halved. (e) Ten-plant delay limit for each retuning policy. (f) Difference from the reference tuning after a current step at bus 34.}
-\label{fig:digest}
-\end{figure}
-\textit{The stability limit is set by the interaction between plants.} At the stability limit of the ten plants, all single-plant factors of~\eqref{eq:fac} are nonzero, between \FcLocMin{} and \FcLocMax, and the interaction factor is zero (Fig.~\ref{fig:digest}b). The unstable oscillation therefore belongs to the group.
+        \input{Sections/S2_Methods/c2_single_plant_studies.tex}
 
-The interaction factor has two simple forms. For two plants it is $\det(I-Q_{ij}Q_{ji})$, so the pair reaches its limit when the path from plant $j$ to plant $i$ and back has an eigenvalue equal to 1. For one plant among the others, with $S'=S\setminus\{i\}$,
-\begin{equation}
-\frac{\det T_S}{\det T_{S'}}=\det\Big(I+R_{ii}-R_{iS'}\big(I+R_{S'S'}\big)^{-1}R_{S'i}\Big),
-\label{eq:seq}
-\end{equation}
-and the last term is the path through the other plants, which is missing when they are constant. A single-plant study is exact only with the other converters in closed loop. The interaction is strongest between plants with the same tuning. Buses 35 and 36 lose \DtLossEq{} ms as a pair, which is one tenth of their limit, and only \DtLossLo{} ms when the proportional gain of one of them is multiplied by \DtLo. Different settings in neighbouring plants therefore reduce the interaction.
+        \input{Sections/S2_Methods/c3_test_system.tex}
 
-\textit{Retuning one PLL moves damping, and a common rule recovers the margin.} A change in one PLL modifies the damping that the machines receive, and the change has two nonzero eigenvalues, one positive and one negative (Fig.~\ref{fig:digest}d). One direction of machine motion gains damping and another loses it, and in \RdNetNegPct\,\% of the cases the loss is larger than the gain. The retuned plant does not see this loss in its own study, and the gains that are optimal for one plant increase the ten-plant limit by only \SfOneMax{} ms. In contrast, multiplying the gains of all plants by 0.65 raises the limit from \StFull{} to \JrUni{} ms, which is one third more delay (Fig.~\ref{fig:digest}e). A coordinated design of the twenty gains reaches \JrCrit{} ms, so the simple rule gives \JrUniShare\,\% of that gain. The price is a slower PLL, with a bandwidth of \JcBw{} instead of \JcBwRef{} Hz.
+        \input{Sections/S2_Methods/c4_table_results.tex}
 
-\textit{What tuning cannot change.} Two properties are fixed by the network. The first is the beginning of a transient. The gains act only on the delayed signal, so the response is the same for every tuning until the shortest delay has passed (Fig.~\ref{fig:digest}f). The second is the maximum replacement level. When all plants are replaced in the same proportion, a real root reaches the origin at \SsRho\,\%, and stability is lost without oscillation. At zero frequency the gains and the inertias enter~\eqref{eq:delta} only through invertible row operations, so this level is the same for every tuning and every inertia. About 5\,\% of the power is still on synchronous machines at this point, and neither retuning nor added inertia moves it. With a fast PLL and a 5 ms delay, the weakest single-plant study is within \XrGapPct\,\% of the ten-plant limit, so the interaction matters most for slow PLLs.
+    % ===============================
+    % SECTION 3: RESULTS
+    % ===============================
+    \section{Results}
+        \input{Sections/S3_Results/c1_stability_margin.tex}
 
-\section{Conclusions and Future Work}
-When synchronous generators are replaced by grid-following converters, the stability of the group of plants is a property of the graph of plants. It is lost when an eigenvalue of the interaction matrix reaches $-1$, while every plant still passes its own study. A plant should therefore be studied with the neighbouring converters in closed loop, because its own study gives up to \CdOverHi\,\% more delay room than the network allows. Retuning should be a common requirement, because one rule for all plants gives one third more delay and retuning a single plant gives almost nothing. The first instants of a disturbance and the maximum replacement level are decided by the network, so they belong to planning and not to tuning. Future work will add electromagnetic transients and current limits.
+        \input{Sections/S3_Results/c2_fig_results.tex}
+        \input{Sections/S3_Results/c3_interaction.tex}
 
-\begingroup
-\renewcommand{\baselinestretch}{1}
-\makeatletter\def\footnotesize{\fontsize{11pt}{13.2pt}\selectfont}\makeatother\bibliographystyle{IEEEtran}
-\bibliography{refs}
-\endgroup
+        \input{Sections/S3_Results/c4_retuning.tex}
+
+        \input{Sections/S3_Results/c5_tuning_limits.tex}
+
+    % ===============================
+    % SECTION 4: CONCLUSIONS AND FUTURE WORK
+    % ===============================
+    \section{Conclusions and Future Work}
+        \input{Sections/S4_Conclusions/c0_conclusions.tex}
+
+    % ===============================
+    % SECTION 5: REFERENCES
+    % ===============================
+        \input{Sections/S5_References/c0_bibliography.tex}
+
 \end{document}
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%

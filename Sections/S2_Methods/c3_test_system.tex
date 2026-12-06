@@ -1,0 +1,6 @@
+% --------------------------------------------------------------------------------------
+% Test system and definition of the delay limit
+% --------------------------------------------------------------------------------------
+\textit{Test system.} The ten generators of the IEEE 39-bus system become plants with $\rho=0.875$ (\SsBaseMW{} of \SsTot{} MW through converters) in a phasor model with 204 states, built in Julia with PowerDynamics.jl.
+All PLLs have $\Kp=28.3$ and $\Ki=246.7$ and a delay of 40 ms that represents the phase lag of the measurement chain.
+The delay limit is the delay at which the first root of~\eqref{eq:delta} crosses the imaginary axis, found by bisection on the rightmost root.

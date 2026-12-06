@@ -1,0 +1,14 @@
+% --------------------------------------------------------------------------------------
+% Result 1: single-plant studies overestimate the stability margin
+% --------------------------------------------------------------------------------------
+\textit{Single-plant studies overestimate the stability margin.} The ten single-plant studies give delay limits between \StOneMin{} and \StOneMax{} ms (Table~\ref{tab:res}), and the network allows less in every case.
+With the same delay in all plants, the ten plants are stable only up to \StFull{} ms, which is below the lowest single-plant limit.
+When only one plant changes its delay and the other nine stay active at 40 ms, it tolerates between \CdMin{} and \CdMax{} ms.
+Its own study gives \CdOverLo{} to \CdOverHi\,\% more room above 40 ms than the network allows.
+For bus \CdBus{} the study gives \CdBusOwn{} ms and the network \CdBusNet{} ms, so almost half of the approved room is not there.
+The gap grows with the replacement level (Fig.~\ref{fig:digest}a).
+From 25 to 93\,\% of power through converters, the ten-plant limit stays between \RbUniLo{} and \RbUniHi{} ms, while the largest single-plant limit goes from \RbOverLo{} to \RbOverHi\,\% above it.
+More replacement makes the studies more optimistic and the system no more tolerant.
+With random delays between 30 and 44 ms, \HdCertBad{} of the \HdCert{} combinations that pass every single-plant study are unstable.
+In nonlinear simulation at 44 ms, the oscillation after a load step decays when bus 35 or bus 36 is studied alone and grows when both are active (Fig.~\ref{fig:digest}c).
+On the two-area system, four plants tolerate \KuFull{} ms together and at least \KuOneMin{} ms alone.
