@@ -1,0 +1,14 @@
+% --------------------------------------------------------------------------------------
+% Nonlinear simulation
+% --------------------------------------------------------------------------------------
+\subsection{Nonlinear simulation}
+\begin{figure}[t]\centering
+    \includegraphics[width=0.88\columnwidth]{figs/fig_nonlinear.pdf}
+    \caption{Nonlinear simulation.
+    Envelope of the PLL error at bus~35 after a 100~MW load step at bus~16. (a) With a 44~ms delay the oscillation decays when only bus~35 or only bus~36 has an active PLL, and grows when both are active. (b) The ten plants are stable at 41~ms and unstable at 43~ms.
+    The dotted lines are the growth rates of the corresponding linear roots.}\label{fig:nl}
+\end{figure}
+The limits above are obtained from a linear model, so they were verified with the nonlinear model from which the matrices are exported (Fig.~\ref{fig:nl}).
+At 44~ms each of buses 35 and 36 is stable alone, and the two together grow at the rate predicted by the linear model until the solver stops.
+The ten plants decay at 41~ms and grow at 43~ms into a sustained oscillation near \NnTenHz{}~Hz.
+These two values are below and above the linear limit of \StFull{}~ms.

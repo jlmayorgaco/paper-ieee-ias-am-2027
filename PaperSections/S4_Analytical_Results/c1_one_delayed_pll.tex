@@ -1,0 +1,45 @@
+% --------------------------------------------------------------------------------------
+% One delayed PLL
+% --------------------------------------------------------------------------------------
+\subsection{One delayed PLL}
+For a PLL connected to a stiff bus, and neglecting the filter, the characteristic function is $\phi(s,\tau)=s^2+(\Kp s+\Ki)e^{-s\tau}$, with $\Ki=\omega_n^2$ and $\Kp=2\zeta\omega_n$.
+\begin{proposition}[A delayed PLL connected to a stiff bus]\label{p:one}
+    Let $0<\zeta<1$.
+    \begin{enumerate}
+        \item[(a)] At $\tau=0$ both roots move with $\operatorname{Re}\,ds/d\tau=-\tfrac12\omega_n^2\big(4\zeta^2-1\big)$.
+        A short delay therefore makes the decay faster if $\zeta>1/2$.
+        \item[(b)] The roots reach the imaginary axis only at $\pm j\omega^\ast$, with $\omega^{\ast2}=\tfrac12\big(\Kp^2+\sqrt{\Kp^4+4\Ki^2}\big)$, and every crossing is from left to right.
+        \item[(c)] The loop is stable if and only if $\tau<\tau_c=\arctan(\Kp\omega^\ast/\Ki)/\omega^\ast$.
+        A larger delay never restores stability.
+    \end{enumerate}
+\end{proposition}
+\begin{IEEEproof}
+    (a) $ds/d\tau=-\partial_\tau\phi/\partial_s\phi=s(\Kp s+\Ki)/(2s+\Kp)=-s^3/(2s+\Kp)$ at $\tau=0$.
+    With $s=-\zeta\omega_n+j\omega_n\sqrt{1-\zeta^2}$ the real part is the stated value. (b) On $s=j\omega$, the condition $|s^2|=|\Kp s+\Ki|$ gives $F(u)=u^2-\Kp^2u-\Ki^2=0$ with $u=\omega^2$, and its only positive root is $\omega^{\ast2}$.
+    The direction of a crossing has the sign of $F'(\omega^{\ast2})=\sqrt{\Kp^4+4\Ki^2}>0$~\cite{cooke1986}. (c) At $\tau=0$ the loop is stable.
+    The first crossing occurs when the phase of $e^{-j\omega^\ast\tau}=\omega^{\ast2}/(\Ki+j\Kp\omega^\ast)$ is reached for the first time, and by (b) the roots that have crossed never return.
+\end{IEEEproof}
+With the gains of the test system, $\zeta=\PlZeta$.
+The slowest root decays \PlGain~\% faster with a delay of \PlBest{}~ms than with zero delay, so the best delay of an isolated PLL is not zero.
+The formula gives $\tau_c=\PlTauc{}$~ms at \PlHz{}~Hz.
+The single-plant study of bus~30, which is the weakest plant of the network, gives \StOneMin{}~ms at \PlHz{}~Hz, so the stiff-bus formula is already a good estimate for this plant.
+
+In the network, the same derivative relates the delay of a plant to its gains.
+\begin{proposition}[Gain and delay of one plant]\label{p:gd}
+    Let $\lambda=\sigma+j\omega$ be a simple root of~\eqref{eq:delta} with $\Delta(\lambda)x=0$ and $y^{*}\Delta(\lambda)=0$, and let $g_i$ scale both gains of PLL $i$.
+    Then
+    \begin{equation}\label{eq:gd}
+        \frac{\partial\lambda}{\partial g_i}=R_i=\frac{e^{-\lambda\tau_i}(y^{*}b_i)(c_i\T x)}{y^{*}\Delta'(\lambda)\,x},\qquad
+        \frac{\partial\lambda}{\partial\tau_i}=-\lambda R_i,
+    \end{equation}
+    so that $\operatorname{Re}\partial\lambda/\partial\tau_i=\omega\operatorname{Im}R_i-\sigma\operatorname{Re}R_i$.
+\end{proposition}
+\begin{IEEEproof}
+    The vector $b_i$ is linear in the gains of PLL $i$, so $\partial\Delta/\partial g_i=-e^{-\lambda\tau_i}b_ic_i\T$ and $\partial\Delta/\partial\tau_i=\lambda e^{-\lambda\tau_i}b_ic_i\T=-\lambda\,\partial\Delta/\partial g_i$.
+    For a simple root, $\partial\lambda=-y^{*}(\partial\Delta)x/(y^{*}\Delta'x)$.
+\end{IEEEproof}
+Proposition~\ref{p:one}(a) is the case of one plant with zero delay.
+Near a stability limit $\sigma\approx0$, so the delay of plant $i$ moves the critical root in proportion to $\operatorname{Im}R_i$.
+A plant with $\operatorname{Im}R_i<0$ would benefit from a small extra delay.
+The numerator is the product of two quantities, how strongly the root appears at the detector of plant $i$ and how strongly plant $i$ excites it.
+The delay is therefore most important at the plants that participate most in the interaction.

@@ -1,0 +1,22 @@
+% --------------------------------------------------------------------------------------
+% Redistribution of damping
+% --------------------------------------------------------------------------------------
+\subsection{Redistribution of damping}
+Proposition~\ref{t:red} was verified at every plant, at frequencies from 0.1 to 20~Hz, for changes of the delay, of each gain and of the three together.
+This gives \RdCases{} cases, and all of them have exactly one positive and one negative eigenvalue (Fig.~\ref{fig:red}a).
+The negative eigenvalue is not a small correction.
+In the median case the smaller eigenvalue is \RdRatioMed{} times the larger one, and in \RdNetNegPct{}~\% of the cases the damping that is lost is larger than the damping that is gained (Fig.~\ref{fig:red}b).
+No random retuning of several PLLs improved every oscillation pattern.
+
+\begin{figure}[t]\centering
+    \includegraphics[width=0.88\columnwidth]{figs/fig_redistribution.pdf}
+    \caption{Redistribution of damping by one PLL. (a) The two nonzero eigenvalues of the damping change when the proportional gain of one plant is halved, with one pair of curves per plant.
+    One eigenvalue is always positive and the other is always negative. (b) Ratio of the smaller to the larger eigenvalue for all plants and frequencies, which is about one half in the median case.}\label{fig:red}
+\end{figure}
+
+\emph{Coordinated retuning.} When the decay of the ten PLL roots is maximized over all twenty gains, the delay limit of the ten plants increases from \StFull{} to \JrCrit{}~ms.
+In contrast, no plant that is retuned alone increases it by more than \JrOneMax{}~ms.
+A common reduction of all gains by one third already gives \JrUni{}~ms, so a simple common rule obtains almost all of the improvement.
+The gains that maximize the decay in the study of each plant increase the limit by at most \SfOneMax{}~ms when one plant applies them, and to \SfAll{}~ms when all ten plants apply them, which is \SfShare~\% of the coordinated improvement.
+The cost of this margin is a lower PLL bandwidth, which decreases from \JcBwRef{} to \JcBw{}~Hz.
+Even this retuned system removes damping from the machines in \JrNegFive{} of the ten oscillation patterns at 5~Hz, as Corollary~\ref{c:many} allows.

@@ -1,0 +1,19 @@
+% --------------------------------------------------------------------------------------
+% Single-plant studies and study sets
+% --------------------------------------------------------------------------------------
+\subsection{Single-plant studies and study sets}
+A single-plant study models one converter in detail and simplifies the others.
+The simplest option is used here, in which the other converters are constant current injections that do not respond to the voltage.
+Let $T_0(s)$ be the characteristic matrix of the grid, including the bus voltages, when every converter is a constant current injection, and let $T_S(s)$ be the matrix when the converters of a set $S$ are dynamic.
+Making plant $i$ dynamic adds a term that involves only its own states and its own bus,
+\begin{equation}\label{eq:ports}
+    T_S=T_0+\sum_{i\in S}U_iW_i\T,\qquad R=W\T T_0^{-1}U ,
+\end{equation}
+with three columns per plant in the model used here (two current components and the PLL channel).
+Block $R_{ij}$ of the \emph{return matrix} is the effect of the converter of plant $j$, through the grid, on the signals measured by the converter of plant $i$.
+With $R_d=\operatorname{blkdiag}(R_{ii})$, the matrix
+\begin{equation}\label{eq:Q}
+    Q=(I+R_d)^{-1}(R-R_d)
+\end{equation}
+has zero diagonal blocks.
+It can be read as a weighted directed graph whose nodes are the plants of $S$ (Fig.~\ref{fig:system}b).

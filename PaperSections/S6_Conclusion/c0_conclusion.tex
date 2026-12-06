@@ -1,0 +1,13 @@
+% --------------------------------------------------------------------------------------
+% Conclusion
+% --------------------------------------------------------------------------------------
+When synchronous generators are replaced by grid-following converters, part of the stability problem moves from the plants to the network, and plant-by-plant approval does not consider this part.
+The first instants of a transient, the final state and the real-root replacement limit do not depend on the tuning or on the inertia, so they must be considered in planning.
+A delayed PLL alone has a delay limit in closed form, which is close to the limit of the weakest plant, and more delay never restores stability.
+In the network, one inverter can only move damping between oscillation patterns of the machines, and a group of plants has an interaction factor that is not included in the study of any of its members.
+As a result, every plant passes its own study at delays that the group does not tolerate, neighbouring plants with the same tuning lose the most, the optimal gains of each plant help only when all plants apply them, and removing the delay of the critical plants moves the limit to the next pair.
+The effect is strongest when the PLL modes are at a few hertz and becomes small when they are local.
+Latency and damping requirements for converter plants should therefore depend on the location and should be verified with the neighbouring converters in closed loop, using the Nyquist count of the interaction factor.
+
+These conclusions are based on linearized phasor models of two networks, verified with nonlinear phasor simulation in Julia (PowerDynamics.jl) for one type of disturbance and without current limits.
+Electromagnetic-transient simulation and larger networks are the next steps.

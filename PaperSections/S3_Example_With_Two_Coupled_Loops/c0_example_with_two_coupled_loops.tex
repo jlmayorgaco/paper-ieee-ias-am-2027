@@ -1,0 +1,18 @@
+% --------------------------------------------------------------------------------------
+% Example with Two Coupled Loops
+% --------------------------------------------------------------------------------------
+Consider two identical converters.
+Each one closes the loop $\ell(s)=k\,e^{-s\tau}/s$ at its own bus and receives a fraction $c$ of the action of the other one through a shared reactance, so that $R(s)=\ell(s)\left[\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right]$.
+One converter alone is stable for $k\tau<\pi/2$.
+For the two converters together, with $0\le c<1$,
+\begin{equation}\label{eq:toyB}
+    \det(I+R)=(1+\ell)^2\Big[1-\Big(\frac{c\,\ell}{1+\ell}\Big)^{2}\Big],
+\end{equation}
+and the pair is stable only for $k(1+c)\tau<\pi/2$.
+Between the two limits, each factor $1+\ell$ has no root in the right half-plane, but the bracket has one.
+The pair therefore becomes unstable because of a term that is not included in either single-plant study.
+For $n$ identical loops with a real symmetric coupling matrix $C$, $R=\ell\,(I+C)$, the same calculation gives the limit $k(1+\mu_{\max})\tau<\pi/2$, where $\mu_{\max}$ is the largest eigenvalue of $C$ and all eigenvalues are assumed to be larger than $-1$.
+The unstable motion is the corresponding eigenvector.
+When all couplings are positive and the plants are connected, all plants move in phase, and adding a plant never increases the limit.
+This is the delayed version of the mode decomposition used in the generalized short-circuit ratio, in which identical converters are limited by the weakest mode of the network matrix~\cite{dong2019ssa,yang2021placing}.
+Proposition~\ref{p:fac} gives the same factorization for plants of any type.

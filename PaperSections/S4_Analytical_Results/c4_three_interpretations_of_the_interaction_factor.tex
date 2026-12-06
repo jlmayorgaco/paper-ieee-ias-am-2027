@@ -1,0 +1,62 @@
+% --------------------------------------------------------------------------------------
+% Three interpretations of the interaction factor
+% --------------------------------------------------------------------------------------
+\subsection{Three interpretations of the interaction factor}
+The interaction factor can be interpreted in three ways, and each one gives information that the product~\eqref{eq:fac} does not show directly.
+\begin{proposition}[Feedback, closed paths and Schur complement]\label{p:loops}
+    Let $M_i=I+R_{ii}$ and $Q_{ij}=M_i^{-1}R_{ij}$ for $i\neq j$ in $S$.
+    \begin{enumerate}
+        \item[(a)] \emph{Feedback.} Assume that $T_0$ and every single-plant study $T_{\{i\}}$, $i\in S$, have no root in the closed right half-plane except at the origin, and that $T_S$ has none on the imaginary axis except at the origin.
+        Then the number of roots of $T_S$ in the right half-plane is equal to the number of clockwise encirclements of the origin by $\det\big(I+Q(j\omega)\big)$, $-\infty<\omega<\infty$, with the contour indented into the right half-plane at the origin.
+        These are the encirclements of $-1$ by the eigenvalues of $Q(j\omega)$.
+        \item[(b)] \emph{Closed paths.} Where the spectral radius of $Q$ is below one,
+        \begin{equation}\label{eq:walks}
+            \log\det(I+Q)=-\sum_{k\ge2}\frac{(-1)^{k}}{k}\operatorname{tr}\big(Q^{k}\big),
+        \end{equation}
+        and $\operatorname{tr}(Q^{k})$ is the sum of $\operatorname{tr}(Q_{i_1i_2}\cdots Q_{i_ki_1})$ over all closed paths $i_1\to\dots\to i_k\to i_1$ between the plants.
+        There is no term with $k=1$, and $\operatorname{tr}(Q^{2})=2\sum_{i<j}\operatorname{tr}(Q_{ij}Q_{ji})$ contains the loops between pairs.
+        At every root of the interaction factor, $Q$ has an eigenvalue equal to $-1$, so the series does not converge there.
+        \item[(c)] \emph{Schur complement.} For $i\in S$ and $S'=S\setminus\{i\}$, wherever $I+R_{S'S'}$ is invertible,
+        \begin{equation}\label{eq:seq}
+            \frac{\det T_S}{\det T_{S'}}=\det\Big(M_i-R_{iS'}\big(I+R_{S'S'}\big)^{-1}R_{S'i}\Big).
+        \end{equation}
+    \end{enumerate}
+\end{proposition}
+\begin{IEEEproof}
+    (a) By~\eqref{eq:fac}, $\det(I+Q)=\det T_S\,(\det T_0)^{|S|-1}/\prod_{i}\det T_{\{i\}}$.
+    Under the hypothesis this function has no pole in the right half-plane away from the origin, and its zeros there are the roots of $T_S$.
+    It tends to one on large arcs, where the delays appear as $e^{-s\tau_i}$, so the argument principle can be applied on the indented contour.
+    At the origin, $T_0$ and $T_{\{i\}}$ have the zero roots of the PLL states that a constant converter leaves open, and $\det(I+Q)$ is zero there, to first order, only when $S$ contains every converter. (b) The series is the series of $\log\det(I+Q)=\operatorname{tr}\log(I+Q)$.
+    Entry $(i,i)$ of $Q^{k}$ is the sum of the products $Q_{ii_1}Q_{i_1i_2}\cdots Q_{i_{k-1}i}$, and $Q_{ii}=0$.
+    If $\det(I+Q)=0$, then $-1$ is an eigenvalue of $Q$. (c) Order the ports so that plant $i$ is the last one and take the Schur complement of $I+R_{S'S'}$ in $I+R_{SS}$.
+    Then use $\det T_S=\det T_0\det(I+R_{SS})$ for $S$ and for $S'$.
+\end{IEEEproof}
+Part (a) converts the set of plants into one feedback loop with gain $Q$.
+Plants that are stable one by one are stable together if and only if this loop is stable.
+The edge from plant $j$ to plant $i$ has weight $M_i^{-1}R_{ij}$, so a plant that is close to its own limit, with a large $M_i^{-1}$, amplifies every loop that passes through it.
+Part (b) orders the interaction by the length of the paths.
+At the limit of a set the terms cannot be added one by one, and the condition $\rho(Q(j\omega))<1$ is only sufficient.
+Part (c) shows that the roots added by plant $i$ are those of its own loop with the other plants in closed loop.
+The usual study, in which the other converters are constant, omits the second term of~\eqref{eq:seq}.
+
+The margin that a pair loses can be estimated from the roots of the two single-plant studies.
+\begin{proposition}[Two coupled single-plant roots]\label{p:pair}
+    Let $M_i=I+R_{ii}$ be analytic near a simple zero $s_i$ of $\det M_i$ (so $a_i\neq0$), with $M_i(s_i)x_i=0$, $y_i\T M_i(s_i)=0$ and $a_i=y_i\T M_i'(s_i)x_i$, and the same for plant $j$.
+    \begin{enumerate}
+        \item[(a)] If $M_j(s_i)$ is invertible and $E=R_{ij}M_j^{-1}R_{ji}$ is small, the pair $\{i,j\}$ has a root at $s_i+y_i\T E(s_i)\,x_i/a_i$, to first order in $E$.
+        \item[(b)] If $s_i$ and $s_j$ are within a few $\sqrt{|\kappa|}$ of each other and farther than that from the other single-plant roots, the two roots of the pair near them satisfy, with an error of order $|\kappa|$ and with the returns evaluated between the two roots,
+        \begin{equation}\label{eq:kappa}
+            (s-s_i)(s-s_j)=\kappa,\qquad \kappa=\frac{(y_i\T R_{ij}x_j)(y_j\T R_{ji}x_i)}{a_i\,a_j}.
+        \end{equation}
+    \end{enumerate}
+\end{proposition}
+\begin{IEEEproof}
+    By a Schur complement, $\det(I+R)=\det M_j\,\det(M_i-R_{ij}M_j^{-1}R_{ji})$ for the pair.
+    The second factor is $M_i$ perturbed by $E=R_{ij}M_j^{-1}R_{ji}$, and the first-order shift of a simple root of $M_i$ is $y_i\T E\,x_i/a_i$.
+    Near $s_j$, $M_j^{-1}(s)=x_jy_j\T/\big(a_j(s-s_j)\big)$ plus a regular part.
+    Projecting the pair onto $x_i$ and $x_j$ leaves the matrix with diagonal $a_i(s-s_i)$, $a_j(s-s_j)$ and off-diagonal $y_i\T R_{ij}x_j$, $y_j\T R_{ji}x_i$, whose determinant is~\eqref{eq:kappa}.
+    The omitted terms shift the roots by $O(|\kappa|)$.
+\end{IEEEproof}
+The shift in (a) is of second order in the coupling.
+When the two single-plant roots coincide, the roots of the pair are $s_i\pm\sqrt{\kappa}$, which is a loss of first order.
+Plants with the same tuning, which is the usual practice, are therefore the plants that interact most.

@@ -1,0 +1,12 @@
+% --------------------------------------------------------------------------------------
+% Removing delay, location and inertia
+% --------------------------------------------------------------------------------------
+\subsection{Removing delay, location and inertia}
+\emph{The limit moves to the next pair.} When the delay of buses 30, 37 and 39 is reduced to 0.5~ms, the other seven plants tolerate \HoZone{}~ms, which is the limit of buses 35 and 36 together.
+Improving the most critical plants therefore does not remove the limit, because the next pair sets it at almost the same value.
+
+\emph{Extra delay by location.} When all other plants have 40~ms, one plant can accept \SlMin{}~ms of extra delay at bus~\SlMinBus{} and \SlMax{}~ms at bus~\SlMaxBus, which is a factor of \SlRatio.
+A uniform latency requirement is therefore strict at some buses and loose at others.
+
+\emph{Inertia.} When the inertia of all remaining machines is scaled by \InKmin{} to \InKmax{}, the real-root limit does not change, as Proposition~\ref{p:ends}(d) states, and the delay limit stays between \InLo{} and \InHi{}~ms.
+Adding inertia therefore does not improve either limit.

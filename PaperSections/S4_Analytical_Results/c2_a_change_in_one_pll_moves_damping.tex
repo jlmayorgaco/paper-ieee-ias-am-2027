@@ -1,0 +1,40 @@
+% --------------------------------------------------------------------------------------
+% A change in one PLL moves damping
+% --------------------------------------------------------------------------------------
+\subsection{A change in one PLL moves damping}
+\begin{proposition}[Redistribution by one PLL]\label{t:red}
+    Change the tuning of PLL $i$ from $q_i$ to $q_i'$ and keep everything else fixed.
+    Let $\beta=q_i(s)-q_i'(s)$ and assume that $\Delta_{rr}$ is invertible before and after the change.
+    With
+    \begin{align*}
+        u&=M\big(\beta_m-\Delta_{mr}\Delta_{rr}^{-1}\beta_r\big),& v^{*}&=c_m\T-c_r\T\Delta_{rr}^{-1}\Delta_{rm},
+    \end{align*}
+    and $h=c_r\T\Delta_{rr}^{-1}\beta_r$, the change of~\eqref{eq:Z} is
+    \begin{equation}\label{eq:rank}
+        \delta Z=\frac{u\,v^{*}}{1+h},\qquad \delta D=\tfrac12\big(a\,v^{*}+v\,a^{*}\big),\quad a=\frac{u}{1+h}\Big|_{s=j\omega}.
+    \end{equation}
+    If $a$ and $v$ are linearly independent, $\delta D$ has exactly one positive and one negative eigenvalue,
+    \begin{equation}\label{eq:pm}
+        \lambda_\pm=\tfrac12\Big[\operatorname{Re}(v^{*}a)\pm\sqrt{\|a\|^{2}\|v\|^{2}-(\operatorname{Im}v^{*}a)^{2}}\,\Big],
+    \end{equation}
+    and all its other eigenvalues are zero.
+\end{proposition}
+\begin{IEEEproof}
+    By~\eqref{eq:delta} the change of $\Delta$ is $\beta c_i\T$, which has rank one for any combination of delay and gains.
+    The Sherman--Morrison formula applied to $\Delta_{rr}$ inside the Schur complement~\eqref{eq:Z} gives $\delta Z$.
+    The range of $\delta D$ is spanned by $a$ and $v$.
+    On that plane it has trace $\operatorname{Re}(v^{*}a)$ and determinant $\tfrac14\big(|v^{*}a|^{2}-\|a\|^{2}\|v\|^{2}\big)$, which gives~\eqref{eq:pm}, and $\lambda_+\lambda_-<0$ by the strict Cauchy--Schwarz inequality.
+\end{IEEEproof}
+The elements of this result are classical.
+The statement is an identity for finite changes, and for this model it gives an exact form to the limits that local measurement imposes on damping control~\cite{bjork2022sensor}.
+The vector $v$ is the path from the machines to the detector of PLL $i$, and $u$ is the path from that PLL back to the machines.
+They are the measuring and acting directions of a damping controller.
+Unless the two paths are parallel, retuning one inverter adds damping to one oscillation pattern and removes it from another.
+
+\begin{corollary}[Several PLLs]\label{c:many}
+    If $m$ PLLs are changed together, $\delta Z$ has rank at most $m$, and $\delta D$ has at most $m$ positive and at most $m$ negative eigenvalues.
+\end{corollary}
+\begin{IEEEproof}
+    The change of $\Delta$ is $\sum\beta_ic_i\T$, so $\delta Z=U(I+H)^{-1}V^{*}$ with $m$ columns wherever $I+H$ is invertible, and $\delta D=\tfrac12[A\ V]\left[\begin{smallmatrix}0&I\\I&0\end{smallmatrix}\right][A\ V]^{*}$ with $A=U(I+H)^{-1}$.
+    The middle matrix has $m$ positive and $m$ negative eigenvalues, which limits both numbers.
+\end{IEEEproof}

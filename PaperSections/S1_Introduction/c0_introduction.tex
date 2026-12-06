@@ -1,0 +1,41 @@
+% --------------------------------------------------------------------------------------
+% Introduction
+% --------------------------------------------------------------------------------------
+When a synchronous generator is replaced by a grid-following converter, the new plant is normally tuned and tested at its own point of connection.
+However, its phase-locked loop (PLL) follows a terminal voltage that is produced by the lines, the loads, the remaining machines and all other converters together.
+Even if the scheduled injection is kept, the replacement changes a coupled feedback system, and damping and stability become properties of the interconnected system~\cite{hatziargyriou2021definition,kundur1994,gu2023power}.
+
+System studies find the resulting limits by eigenvalue analysis of the whole network.
+On the IEEE 39-bus system, stability is lost when the sixth generator is replaced by a PLL-based converter with the same controller~\cite{stanojev2023improving}.
+In full-order models, the converter share that can be reached depends on the PLL gains and on the location of the converters~\cite{markovic2021understanding}, and no single retuning of the remaining stabilizers is known to work at every penetration level~\cite{crivellaro2020beyond}.
+When the replaced machine is the only converter in the network, a study against an accurate Th\'evenin equivalent gives a conservative result, because its stable gain region is inside the region obtained with the full network~\cite{conte2025detailed}.
+However, these studies do not show which part of the problem a single-plant study can detect and which part it cannot.
+
+Generalized short-circuit ratios reduce identical converters to single-converter systems and assess PLL stability from the weakest mode of the network~\cite{xin2017gscr,dong2019ssa,huang2022grid,zhou2023hetero}.
+Grid-forming converters improve that mode~\cite{yang2021placing}, also in systems without machines~\cite{ma2024assessing}.
+Some weak-grid limits are caused by non-minimum-phase zeros that no control can move~\cite{ma2026nmp,yaermaimaiti2026localization}, and decentralized gain and phase conditions give tests that each device can pass separately, but these tests are conservative~\cite{huang2024gain}.
+Regarding tuning, improving one mode can degrade another~\cite{hoang2026conflict,wang2026feasibility}, and local measurements limit what a damping controller can achieve~\cite{bjork2022sensor,paganini2017global,pagnier2019optimal}.
+The tool used in this paper is the factorization of decentralized control into local and interaction terms~\cite{grosdidier1986,skogestad2005}.
+
+This paper therefore studies the following question.
+\emph{When synchronous generators are replaced by grid-following inverters without changing the operating point, which properties of the response are decided by the network as a whole and cannot be set by tuning each inverter separately?} The contributions follow the time order of a transient.
+\begin{enumerate}
+    \item \emph{Properties that do not depend on the gains.} Before the measurement delay has passed, and again when the transient has ended, the trajectory is the same for all PLL gains.
+    The replacement level at which a real root reaches the origin is also the same, and it does not depend on the inertia of the remaining machines (Proposition~\ref{p:ends}).
+    \item \emph{One delayed PLL.} For a PLL connected to a stiff bus, a short delay moves the roots to the left when the damping ratio is larger than one half.
+    The roots cross the imaginary axis only once and only to the right, and the delay limit has a closed form that predicts the weakest plant of the 39-bus system within 3~\% (Proposition~\ref{p:one}).
+    In the network, the sensitivity of a root to the delay of a plant is its sensitivity to the gains multiplied by $-\lambda$ (Proposition~\ref{p:gd}).
+    \item \emph{Redistribution of damping.} Any change in one PLL adds damping to one oscillation pattern of the machines and removes it from another (Proposition~\ref{t:red}), and $m$ coordinated PLLs can help at most $m$ patterns (Corollary~\ref{c:many}).
+    \item \emph{Single-plant factors and interaction factor.} The stability determinant of a group of plants is the product of one factor per plant and one interaction factor, which is a feedback loop between the plants (Propositions~\ref{p:fac} and~\ref{p:loops}).
+    A perturbation formula predicts how much margin a pair of plants loses and explains why plants with the same tuning lose the most (Proposition~\ref{p:pair}).
+    \item \emph{Numerical results.} With slow PLLs on the IEEE 39-bus system, every single-plant study accepts too much delay, and the study of the weakest plant is the most accurate.
+    Pairs with the same tuning lose one tenth of their delay limit.
+    The optimal gains of each plant are useful only when all plants apply them.
+    When the delay of the critical plants is removed, the limit is set by the next pair.
+    The extra delay that a plant can accept changes by a factor of \SlRatio{} with its location.
+    With a fast PLL the limit depends mainly on each plant.
+\end{enumerate}
+The mathematical tools are classical.
+The new elements are their exact evaluation for plants with delayed PLLs in a network, the interpretation of each result for plant-by-plant approval, and the numerical results.
+The factorization extends an identity presented in an earlier poster~\cite{poster}, where the redistribution of damping was observed in every computed case.
+Proposition~\ref{t:red} proves it exactly.

@@ -1,0 +1,17 @@
+% --------------------------------------------------------------------------------------
+% Damping seen by the remaining machines
+% --------------------------------------------------------------------------------------
+\subsection{Damping seen by the remaining machines}
+The state is divided into the speed deviations $\nu$ of the machines (subscript $m$) and the rest (subscript $r$).
+Where $\Delta_{rr}(s)$ is invertible,
+\begin{equation}\label{eq:Z}
+    \begin{aligned}
+    Z(s)&=M\big(\Delta_{mm}-\Delta_{mr}\Delta_{rr}^{-1}\Delta_{rm}\big),\\
+    D(\omega)&=\tfrac12\big(Z(j\omega)+Z(j\omega)^{*}\big),
+    \end{aligned}
+\end{equation}
+where $M$ is the diagonal matrix of inertias.
+The product $Z(s)\nu$ is the torque that the rest of the system returns to the machines.
+Its entry $(k,\ell)$ includes every path from machine $\ell$ to machine $k$ through lines, loads and converters.
+The matrix $D(\omega)$ is called the \emph{damping operator}, because a sinusoidal motion of the machines with phasor $\hat\nu$ dissipates the mean power $\tfrac12\hat\nu^{*}D(\omega)\hat\nu$.
+An eigenvector of $D$ is an oscillation pattern of the machines, and its eigenvalue is the damping that this pattern receives.

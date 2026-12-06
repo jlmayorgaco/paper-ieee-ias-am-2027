@@ -1,0 +1,16 @@
+% --------------------------------------------------------------------------------------
+% Test system
+% --------------------------------------------------------------------------------------
+\subsection{Test system}
+The IEEE 39-bus system is used, and its ten generators are converted into hybrid plants (Fig.~\ref{fig:system}a), all with $\rho=0.875$.
+This corresponds to \SsBaseMW{} of \SsTot{}~MW supplied through converters.
+The model has 204 states.
+The data of the machines, exciters, governors and stabilizers are those of the standard case.
+All PLLs have $\Kp=28.3$, $\Ki=246.7$ and $t_f=0.53$~ms, which is a slow PLL with a natural frequency of 2.5~Hz and a damping ratio of 0.9.
+The delay is 40~ms unless another value is stated, and converter current limits are not modelled.
+The delay represents the phase lag of the whole measurement chain.
+At this bandwidth, 40~ms uses about as much phase as 5~ms in a PLL that is eight times faster (Section~\ref{sec:fast}).
+The linear model is obtained from the matrices exported by the nonlinear simulation code, and it agrees with the Jacobian of that code to machine precision at two replacement patterns.
+The roots of~\eqref{eq:delta} are computed by a Chebyshev discretization of the ten delayed signals~\cite{breda2005pseudospectral,milano2016delays} and refined by Newton iteration on $\Delta(s)$.
+Ten reference roots are reproduced with errors below $10^{-9}$.
+As an independent check, a frequency sweep of the eigenvalues of the $10\times10$ matrix $C(j\omega I-A)^{-1}B$, with columns $b_i$ and rows $c_i\T$, gives a uniform delay limit of \SwTau{}~ms at \SwHz{}~Hz, compared with \StFull{}~ms from the roots.

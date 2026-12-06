@@ -1,0 +1,25 @@
+% --------------------------------------------------------------------------------------
+% Beginning and end of a transient
+% --------------------------------------------------------------------------------------
+\subsection{Beginning and end of a transient}
+\begin{proposition}[Properties that do not depend on the gains]\label{p:ends}
+    Assume that~\eqref{eq:sys} is well posed, that $\Ki{}_{,i}\neq0$, and that the detector history before the disturbance is zero.
+    \begin{enumerate}
+        \item[(a)] For $0\le t<\tau_{\min}=\min_i\tau_i$ the trajectory is the same for all gains.
+        \item[(b)] The equilibria of~\eqref{eq:sys} do not depend on the gains or the delays.
+        The state reached after a disturbance is therefore the same for every stable tuning.
+        \item[(c)] $\Delta(0)=L\,\Delta_0$, where $\Delta_0$ contains no gain and no delay and $L$ is invertible.
+        The operating points at which $\det\Delta$ has a root at the origin, in addition to the rotation root, are the same for every tuning.
+        \item[(d)] These operating points are also the same for every set of machine inertias.
+    \end{enumerate}
+\end{proposition}
+\begin{IEEEproof}
+    (a) In that interval the delayed signals that multiply the gains are zero.
+    Two tunings therefore have the same vector field and the same history, and the solution of the delayed initial-value problem is unique. (b) At rest, $\dot\xi_i=\Ki{}_{,i}e_i=0$ requires $e_i=0$, and the remaining equations contain no gain. (c) At $s=0$ the exponentials are equal to one.
+    The row of $\Delta(0)$ that belongs to $\xi_i$ is $-\Ki{}_{,i}c_i\T$.
+    Dividing this row by $-\Ki{}_{,i}$ and using it to cancel $\Kp{}_{,i}c_i\T/t_f$ in the row of $\omega_i$ are row operations that depend on the gains, and the result does not depend on them. (d) An inertia multiplies the derivative of a machine speed, so in $\Delta(0)$ it only scales the row of that speed, which is also an invertible row operation.
+\end{IEEEproof}
+Parts (a) and (b) are elementary and are valid for the nonlinear model.
+Part (c) agrees with the control-independent limits of~\cite{ma2026nmp,yaermaimaiti2026localization}.
+It means that the replacement level at which a real root reaches the origin cannot be changed by tuning, and by part (d) it cannot be changed by inertia either.
+This level depends on the network, the loads and their model, which are all contained in $\Delta_0$.

@@ -1,0 +1,51 @@
+% --------------------------------------------------------------------------------------
+% Single-plant, pair and partial studies
+% --------------------------------------------------------------------------------------
+\subsection{Single-plant, pair and partial studies}
+\begin{figure*}[t]\centering
+    \includegraphics[width=0.9\textwidth]{figs/fig_sets.pdf}
+    \caption{Results that single-plant studies do not show on the IEEE 39-bus system. (a) Uniform delay limit of every study set limited by the PLL mode, as a function of the number of plants modelled in detail.
+    Most partial studies are above the ten-plant limit (dashed). (b) Delay lost by each pair with respect to its weaker plant, exact value and prediction of~\eqref{eq:kappa}. (c) The pair 35--36 loses the most when the two plants have the same tuning. (d) At the delay limit every single-plant factor stays far from zero and the interaction factor $\det(I+Q)$ becomes zero.}\label{fig:sets}
+\end{figure*}
+The ten single-plant studies give delay limits between \StOneMin{} and \StOneMax{}~ms (Table~\ref{tab:single}, Fig.~\ref{fig:system}a).
+The ten plants together lose stability at \StFull{}~ms, so every single-plant study accepts too much delay.
+This agrees with~\cite{conte2025detailed}, where the replaced machine is the only converter.
+With one converter there is no interaction factor, and the error found here is caused by the neighbouring converters.
+The study of the weakest plant, at bus~30, has an error of only \StOverMin{}~\%, so the smallest single-plant limit is a good estimate of the system limit.
+The other studies overestimate it by up to \StOverMax{}~\%.
+This result does not depend on how the other converters are simplified.
+If their PLL loops are opened instead of fixing their currents, the single-plant limits change by less than one millisecond and the ten-plant limit does not change.
+Partial studies with more plants in detail approach the true limit slowly, and \StOpt{} of the \StProper{} sets limited by the PLL mode still overestimate it (Fig.~\ref{fig:sets}a).
+
+\begin{table}[t]\centering
+    \caption{Single-plant studies at the critical root of the ten-plant system (\StFull{}~ms, \StHz{}~Hz).
+    The last column is the share of each plant in the eigenvector of $Q$ for the eigenvalue $-1$}\label{tab:single}
+    \begin{tabular}{@{}ccccc@{}}\toprule
+        Plant & Delay limit & Frequency & Single-plant & Share in the\\
+        bus & alone (ms) & alone (Hz) & factor & interaction (\%)\\\midrule
+        \input{tab_single.tex}
+    \end{tabular}
+\end{table}
+
+At the critical root every single-plant factor is far from zero and the interaction factor is zero (Fig.~\ref{fig:sets}d).
+The system therefore becomes unstable as a group, and the instability cannot be assigned to one plant.
+The interaction is concentrated at buses \FcBusA{} and \FcBusB{} (gold in Fig.~\ref{fig:system}).
+Bus~30 has the weakest single-plant study, but its own study still overestimates the limit, because the other plants close a loop around it.
+
+\emph{Pairs.} Buses 35 and 36 tolerate \StPairA{} and \StPairB{}~ms alone and \StPair{}~ms together, which is a loss of \StPairLossPct{}~\%.
+The reason can be seen by scaling the proportional gain of bus~36.
+The pair loses the most when the two gains are equal and the two single-plant roots coincide, and it loses much less when the roots are separated (Fig.~\ref{fig:sets}c).
+Proposition~\ref{p:pair} predicts the loss of each of the 45 pairs from the single-plant roots and the cross returns, with a median error of \PdMed{}~ms and a rank correlation of \PdSpear{} (Fig.~\ref{fig:sets}b).
+However, using different tunings does not solve the problem for the ten plants.
+When alternate gains are scaled up and down, the weakest single-plant study is still \DtGapLo{} to \DtGapHi{}~ms above the ten-plant limit.
+
+\emph{Minimal unstable sets.} A set of plants can be unstable at a delay that all its smaller subsets tolerate.
+Such a set is called here a minimal collective blocker, by analogy with the replacement sets of~\cite{poster}, and no study of a smaller set can detect it.
+Almost every pair is a blocker of this type in some range of delays, but the ranges become small quickly when the set is larger.
+The range is \BkPairGap{}~ms for buses 35 and 36, at most \BkTriGap{}~ms for three plants and \BkFourGap{}~ms for four plants, and there is none for larger sets.
+In practice, the instabilities that can be clearly identified are those of pairs, and larger sets reduce the limit gradually.
+
+\emph{Feedback interpretation.} The Nyquist count of $\det(I+Q)$ (Proposition~\ref{p:loops}) gives the correct number of unstable roots at every delay that was tested, while a small-gain test rejects the stable design.
+At the critical root the terms of the closed paths increase with their length, so the interaction cannot be calculated by adding pairs.
+
+\emph{Pessimistic partial studies.} \StLow{} sets of \StLowSize{} or more plants become unstable through a slow mode that the complete system does not have.

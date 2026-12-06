@@ -1,0 +1,23 @@
+% --------------------------------------------------------------------------------------
+% Responses that do not depend on the gains
+% --------------------------------------------------------------------------------------
+\subsection{Responses that do not depend on the gains}
+The PLL gains have no effect on the first instants of a transient, and in this system the largest deviations occur in those instants.
+After a current step at bus~34, five stable tunings produce identical states until the shortest delay has passed (Fig.~\ref{fig:time}).
+The largest bus-voltage deviation and the largest machine acceleration both occur inside that interval, \TmVpk{} and \TmApk{}~ms after the step.
+After the delay, the responses become different, and they finally reach the same steady state.
+The nonlinear model behaves in the same way after a 100~MW load step at bus~16.
+The retuned runs differ from the reference by at most $\NnPre$~pu until the delay has passed, compared with a peak excursion of \NnPeak{}~pu, and they end in the same state except for a common rotation of all angles.
+
+\begin{figure}[t]\centering
+    \includegraphics[width=0.88\columnwidth]{figs/fig_time.pdf}
+    \caption{Response of the delayed 39-bus model to a current step at bus~34 with five PLL tunings.
+    The four tunings with a 40~ms delay cannot be distinguished in the shaded interval, which contains the peak voltage deviation and the peak machine acceleration.
+    The tuning with a 30~ms delay separates at 30~ms.
+    The quantities are normalised by their largest value.}\label{fig:time}
+\end{figure}
+
+The same is true for the replacement level at which a real root reaches the origin.
+When the converter share is increased uniformly, this level is \SsRho{}~\% for the reference gains, for seven random sets of gains distributed over a factor $e^{2}$, and for delays of 10 and 40~ms.
+This means that about 5~\% of the scheduled power must remain on synchronous machines for any PLL tuning.
+This limit is a planning quantity, and it does not need to be calculated again when the controllers are retuned.

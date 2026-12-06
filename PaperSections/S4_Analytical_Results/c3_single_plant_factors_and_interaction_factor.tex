@@ -1,0 +1,22 @@
+% --------------------------------------------------------------------------------------
+% Single-plant factors and interaction factor
+% --------------------------------------------------------------------------------------
+\subsection{Single-plant factors and interaction factor}
+\begin{proposition}[Factorization]\label{p:fac}
+    Wherever $T_0(s)$ and the blocks $I+R_{ii}(s)$ are invertible,
+    \begin{equation}\label{eq:fac}
+        \frac{\det T_S}{\det T_0}=\prod_{i\in S}\det\big(I+R_{ii}\big)\cdot\det\big(I+Q\big).
+    \end{equation}
+    The factor $\det(I+R_{ii})$ is equal to $\det T_{\{i\}}/\det T_0$, so its zeros are the roots found by the study of plant $i$ alone.
+    For two plants the last factor is $\det(I-Q_{12}Q_{21})$.
+\end{proposition}
+\begin{IEEEproof}
+    By~\eqref{eq:ports} and the matrix determinant lemma, $\det T_S=\det T_0\det(I+R)$.
+    Writing $I+R=(I+R_d)(I+Q)$ with~\eqref{eq:Q} gives~\eqref{eq:fac}, and the case of one plant gives the meaning of the first factors.
+\end{IEEEproof}
+In the rest of the paper, $\det(I+R_{ii})$ is called the single-plant factor of plant $i$ and $\det(I+Q)$ the interaction factor.
+This identity is the basis of the interaction measures of decentralized control.
+The matrix $Q$ is similar to the interaction matrix $E\tilde T$ of~\cite[Sec.~10.6]{skogestad2005}, which comes from~\cite{grosdidier1986}.
+The specific contribution here is its evaluation for delayed converter plants in a network and the interpretation of the interaction factor at the critical root.
+Where every single-plant factor is different from zero, the set has a root exactly where the interaction factor is zero.
+This factor exists only for sets of plants, and~\eqref{eq:toyB} is its smallest example.

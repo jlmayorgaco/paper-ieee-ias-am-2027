@@ -1,0 +1,15 @@
+% --------------------------------------------------------------------------------------
+% Different delays in each plant
+% --------------------------------------------------------------------------------------
+\subsection{Different delays in each plant}
+In practice the delays are different in each plant.
+With delays chosen at random between 30 and 44~ms, \HdCert{} of \HdN{} combinations pass the single-plant study of every plant, and \HdCertBad{} of them are unstable.
+No stable combination fails the test.
+The single-plant test therefore approved unstable systems in about one of every eight approvals.
+Proposition~\ref{p:gd} shows where the sensitivity is concentrated.
+At 40~ms, bus~30 contributes \GdShareA~\% of the slope of the critical root with respect to a uniform delay and bus~37 contributes \GdShareB~\%.
+Both values of~\eqref{eq:gd} agree with finite differences to \(\GdErr\).
+From that slope, the first-order delay budget is \GdBudget{}~ms, and the exact value is \GdExact{}~ms.
+Buses \GdNeg{} have negative shares, so a small extra delay there moves the critical root to the left.
+However, the improvement is at most \NsBest{}~s$^{-1}$ (bus~\NsBus{}, \NsMs{}~ms), and at buses \NsTakeover{} another PLL root becomes the least damped root with 1~ms of extra delay.
+Adding delay is therefore not a practical way to obtain margin.

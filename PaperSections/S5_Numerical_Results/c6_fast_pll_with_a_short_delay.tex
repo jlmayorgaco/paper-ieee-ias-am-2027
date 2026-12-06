@@ -1,0 +1,12 @@
+% --------------------------------------------------------------------------------------
+% Fast PLL with a short delay
+% --------------------------------------------------------------------------------------
+\subsection{Fast PLL with a short delay}\label{sec:fast}
+The interaction factor depends on the frequency of the PLL modes.
+With a 5~ms delay, the PLL gains were increased, $\Kp\to g\Kp$ and $\Ki\to g^{2}\Ki$, until each study set lost stability.
+The ten plants tolerate $g=\XrFullG$, which is a PLL several times faster than the reference, and they become unstable at \XrFullHz{}~Hz.
+In this case the limit is local.
+The weakest single-plant study is within \XrGapPct{}~\% of the ten-plant limit, and within \XrSyncPct{}~\% when the plant is studied as it is connected, with the neighbours still as synchronous machines.
+Pairs still interact.
+Buses \XrPairBus{} lose \XrPairPct{}~\% of the bandwidth that the weaker one tolerates, and the median pair loses \XrPairMed{}~\%.
+At tens of hertz a phasor model is near the limit of its validity, and this case requires electromagnetic-transient simulation.
