@@ -46,7 +46,7 @@ The question is therefore: \emph{when synchronous generators are replaced by gri
 \section{Methods}
 \begin{figure}[!t]
 \centering\includegraphics[width=0.76\linewidth]{figs/fig_unifilar.pdf}
-\caption{IEEE 39-bus system with ten hybrid plants. (a) Delay that each plant tolerates in its own study; the ten together tolerate \StFull{} ms. (b) Graph of plants at the ten-plant limit: the twelve strongest loops between pairs, $|\operatorname{tr}(Q_{ij}Q_{ji})|$, printed on each line and drawn as its width. Bus 30 is in nine of them; buses 30 and 37 carry \FcShareA{} and \FcShareB\,\% of the collective root.}
+\caption{IEEE 39-bus system with ten hybrid plants. (a) Delay that each plant tolerates in its own study; the ten together tolerate \StFull{} ms. (b) Graph of plants at the ten-plant limit: the twelve strongest loops between pairs, $|\operatorname{tr}(Q_{ij}Q_{ji})|$, printed on each line and drawn as its width. Bus 30 is in eight of them; buses 30 and 37 carry \FcShareA{} and \FcShareB\,\% of the collective root.}
 \label{fig:sys}
 \end{figure}
 \textit{Model.} Plant $i$ delivers a share $\rho_i$ of its scheduled power through a grid-following converter and the rest through its synchronous machine; the power flow does not change. Each PLL reads its phase-detector signal $c_i\T x$ after a measurement delay $\tau_i$ and has gains $\Kp$ and $\Ki$. The machines with governor, exciter and stabilizer, the lossy network, the loads and the converter current and dc-link dynamics form the matrix $A$, and the characteristic matrix keeps the delays exact,
