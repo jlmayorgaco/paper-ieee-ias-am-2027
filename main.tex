@@ -14,6 +14,7 @@
 \usepackage{cite}             % Manages reference citations
 \usepackage{amsmath}          % Required for mathematical equations
 \usepackage{amssymb}          % Mathematical symbols
+\usepackage{newtxmath}        % Times math, to match the Times text
 \usepackage{graphicx}         % Figures
 \usepackage{booktabs}         % Table rules
 \usepackage{float}            % Float placement
@@ -64,11 +65,11 @@
 \pdfinfo{/Creator () /Producer ()}
 \pdfsuppressptexinfo=-1
 
-% Title: 24 pt bold at single spacing
+% Title: 24 pt at single spacing, 24 pt of space after it (official template)
 \makeatletter
 \def\@maketitle{%
     \begin{center}
-        {\linespread{1}\fontsize{24pt}{29pt}\selectfont\bfseries\@title\par}
+        {\linespread{1}\fontsize{24pt}{29pt}\selectfont\@title\par}
     \end{center}}
 \makeatother
 
@@ -98,7 +99,7 @@
 
     %%%%%%%% TITLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \maketitle
-    \vspace{-20pt}
+    \vspace{4pt}
 
     %%%%%%%% ABSTRACT (150 words at most, no symbols) %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     \noindent{\linespread{1}\fontsize{12pt}{14.4pt}\selectfont
@@ -107,7 +108,7 @@
     This work shows what this practice misses when synchronous generators are replaced by converters.
     The stability condition separates into one factor per plant and one factor for the interaction between plants, and single-plant studies contain only the first.
     On the IEEE 39-bus system with ten hybrid plants, the interaction factor sets the stability limit.
-    Each plant tolerates less PLL delay than its own study accepts, and the study gives up to \CdOverHi{} percent more room than the network allows.
+    Each plant tolerates less PLL delay than its own study accepts, and the study can give more than \CdOverHiFloor{} percent more room than the network allows.
     Retuning one plant only moves damping between machine motions, while a common rule raises the delay limit by one third.
     The first instants of a disturbance and the maximum replacement level are fixed by the network and cannot be changed by tuning or inertia.
     \par}
